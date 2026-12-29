@@ -17,6 +17,9 @@ function mapAuthError(error) {
   if (msg.toLowerCase().includes('password should be at least')) {
     return 'Password must be at least 6 characters long.';
   }
+  if (msg.toLowerCase().includes('rate limit') || error?.status === 429) {
+    return 'Too many verification emails were sent recently. Please try signing in if your account already exists, or wait a bit and try again.';
+  }
   return msg;
 }
 
