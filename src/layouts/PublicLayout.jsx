@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Menu, X, Sun, Moon, ShieldCheck } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import { Logo } from '../components/common/Logo';
 import { useTheme } from '../contexts/ThemeContext';
 import { useAuth } from '../contexts/AuthContext';
-import { APP_NAME, APP_TAGLINE } from '../config/constants';
+import { APP_NAME } from '../config/constants';
 
 const NAV_LINKS = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/map', label: 'Road Map' },
-  { to: '/ai-detection', label: 'AI Detection' },
+  { to: '/', label: 'Overview', end: true },
+  { to: '/bike-mode', label: 'Ride Monitor' },
+  { to: '/map', label: 'Map' },
+  { to: '/ai-detection', label: 'Photo Analysis' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -21,35 +22,37 @@ export function PublicLayout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-lg dark:border-navy-800 dark:bg-navy-950/85">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Logo size="md" />
+      <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur-sm dark:border-zinc-800 dark:bg-[#0B0D11]/95">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-8">
+            <Logo size="sm" />
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main Navigation">
-            {NAV_LINKS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  `whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-electric-50 text-electric-700 dark:bg-electric-500/15 dark:text-electric-300'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-navy-800 dark:hover:text-white'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+            <nav className="hidden items-center gap-1 lg:flex" aria-label="Main Navigation">
+              {NAV_LINKS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                      isActive
+                        ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
+                        : 'text-zinc-600 hover:bg-zinc-100/70 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-white'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+          </div>
 
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <button
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle color theme"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-navy-700 dark:bg-navy-900 dark:text-slate-300 dark:hover:bg-navy-800"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-zinc-200 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800"
             >
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -57,22 +60,21 @@ export function PublicLayout() {
             {isAuthenticated ? (
               <>
                 {isAdmin && (
-                  <Link to="/admin" className="btn-secondary whitespace-nowrap py-2 text-xs">
-                    <ShieldCheck className="h-4 w-4 text-electric-600" />
+                  <Link to="/admin" className="btn-secondary whitespace-nowrap px-3 py-1.5 text-xs">
                     Admin
                   </Link>
                 )}
-                <Link to="/dashboard" className="btn-primary whitespace-nowrap py-2 text-xs">
+                <Link to="/dashboard" className="btn-primary whitespace-nowrap px-3.5 py-1.5 text-xs">
                   Dashboard
                 </Link>
               </>
             ) : (
               <>
-                <Link to="/login" className="btn-secondary whitespace-nowrap py-2 text-xs">
-                  Sign In
+                <Link to="/login" className="whitespace-nowrap px-3 py-1.5 text-[13px] font-medium text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
+                  Sign in
                 </Link>
-                <Link to="/register" className="btn-primary whitespace-nowrap py-2 text-xs">
-                  Get Started
+                <Link to="/register" className="btn-primary whitespace-nowrap px-3.5 py-1.5 text-xs">
+                  Create account
                 </Link>
               </>
             )}
@@ -83,7 +85,7 @@ export function PublicLayout() {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle color theme"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 dark:border-navy-700 dark:bg-navy-900 dark:text-slate-300"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 text-zinc-600 dark:border-zinc-800 dark:text-zinc-400"
             >
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -91,16 +93,16 @@ export function PublicLayout() {
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Toggle menu"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 dark:border-navy-700 dark:bg-navy-900 dark:text-slate-200"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300"
             >
-              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
         {menuOpen && (
-          <div className="border-t border-slate-200 bg-white px-4 pb-4 pt-3 dark:border-navy-800 dark:bg-navy-950 lg:hidden">
-            <div className="flex flex-col gap-1">
+          <div className="border-t border-zinc-200 bg-white px-4 pb-4 pt-2 dark:border-zinc-800 dark:bg-[#0B0D11] lg:hidden">
+            <div className="flex flex-col gap-0.5">
               {NAV_LINKS.map((item) => (
                 <NavLink
                   key={item.to}
@@ -108,17 +110,17 @@ export function PublicLayout() {
                   end={item.end}
                   onClick={() => setMenuOpen(false)}
                   className={({ isActive }) =>
-                    `rounded-lg px-3 py-2 text-sm font-medium ${
+                    `rounded-md px-3 py-2 text-sm font-medium ${
                       isActive
-                        ? 'bg-electric-50 text-electric-700 dark:bg-electric-500/15 dark:text-electric-300'
-                        : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-navy-800'
+                        ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
+                        : 'text-zinc-600 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800'
                     }`
                   }
                 >
                   {item.label}
                 </NavLink>
               ))}
-              <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 pt-3 dark:border-navy-800">
+              <div className="mt-3 flex flex-col gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
                 {isAuthenticated ? (
                   <>
                     <Link to="/dashboard" onClick={() => setMenuOpen(false)} className="btn-primary">
@@ -133,10 +135,10 @@ export function PublicLayout() {
                 ) : (
                   <>
                     <Link to="/login" onClick={() => setMenuOpen(false)} className="btn-secondary">
-                      Sign In
+                      Sign in
                     </Link>
                     <Link to="/register" onClick={() => setMenuOpen(false)} className="btn-primary">
-                      Get Started Free
+                      Create account
                     </Link>
                   </>
                 )}
@@ -150,38 +152,42 @@ export function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-slate-200 bg-navy-950 text-slate-300 dark:border-navy-800">
+      <footer className="border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#0B0D11]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
             <div className="space-y-3 md:col-span-2">
-              <Logo size="md" inverted showTagline />
-              <p className="max-w-md text-sm text-slate-400">
-                {APP_TAGLINE}. A 100% free and open-source civic road safety platform powered by
-                React, OpenStreetMap, Supabase free tier, and browser-based TensorFlow.js.
+              <Logo size="sm" showTagline />
+              <p className="max-w-sm text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                Road defect reporting, automated two-wheeler pothole detection, and verified repair
+                tracking for safer city streets.
               </p>
             </div>
             <div>
-              <h4 className="text-sm font-bold text-white">Platform</h4>
-              <ul className="mt-3 space-y-2 text-sm text-slate-400">
-                <li><Link to="/report" className="hover:text-white">Report a Pothole</Link></li>
-                <li><Link to="/ai-detection" className="hover:text-white">AI Detection</Link></li>
-                <li><Link to="/map" className="hover:text-white">Interactive Road Map</Link></li>
-                <li><Link to="/tracking" className="hover:text-white">Track Complaint</Link></li>
+              <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                Platform
+              </h4>
+              <ul className="mt-3 space-y-2 text-xs text-zinc-600 dark:text-zinc-400">
+                <li><Link to="/bike-mode" className="hover:text-zinc-950 dark:hover:text-white">Ride Monitor (Sensor ML)</Link></li>
+                <li><Link to="/report" className="hover:text-zinc-950 dark:hover:text-white">Report Road Damage</Link></li>
+                <li><Link to="/ai-detection" className="hover:text-zinc-950 dark:hover:text-white">Photo Analysis</Link></li>
+                <li><Link to="/map" className="hover:text-zinc-950 dark:hover:text-white">Community Road Map</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-bold text-white">Company & Legal</h4>
-              <ul className="mt-3 space-y-2 text-sm text-slate-400">
-                <li><Link to="/about" className="hover:text-white">About</Link></li>
-                <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
-                <li><Link to="/privacy" className="hover:text-white">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="hover:text-white">Terms & Conditions</Link></li>
+              <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                Documentation
+              </h4>
+              <ul className="mt-3 space-y-2 text-xs text-zinc-600 dark:text-zinc-400">
+                <li><Link to="/about" className="hover:text-zinc-950 dark:hover:text-white">About</Link></li>
+                <li><Link to="/contact" className="hover:text-zinc-950 dark:hover:text-white">Contact</Link></li>
+                <li><Link to="/privacy" className="hover:text-zinc-950 dark:hover:text-white">Privacy Policy</Link></li>
+                <li><Link to="/terms" className="hover:text-zinc-950 dark:hover:text-white">Terms of Use</Link></li>
               </ul>
             </div>
           </div>
-          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-navy-800 pt-6 text-xs text-slate-500 sm:flex-row">
-            <p>© {new Date().getFullYear()} {APP_NAME}. Built with zero-budget open-source technology.</p>
-            <p>Map data © OpenStreetMap contributors</p>
+          <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-zinc-200 pt-5 text-[11px] text-zinc-500 dark:border-zinc-800 sm:flex-row">
+            <p>© {new Date().getFullYear()} {APP_NAME}. All rights reserved.</p>
+            <p className="font-mono">Map tiles © OpenStreetMap contributors</p>
           </div>
         </div>
       </footer>

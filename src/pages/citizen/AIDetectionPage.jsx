@@ -178,8 +178,8 @@ export function AIDetectionPage() {
         <h1 className="font-display text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
           AI Pothole Detection Studio
         </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Browser-based TensorFlow.js inference — zero paid AI APIs, zero GPU required, and zero fabricated predictions.
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          Upload road photographs to run local TensorFlow.js object detection or annotate damage regions directly.
         </p>
       </div>
 
@@ -373,8 +373,7 @@ export function AIDetectionPage() {
         </div>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
           <li>
-            Find a free open-source pothole dataset/model (e.g. Roboflow Universe free pothole model,
-            RDD2022, or a YOLOv8n/SSD-MobileNet model trained on Google Colab free tier).
+            Select or train a compatible road-damage model (YOLO/SSD GraphModel or Keras LayersModel).
           </li>
           <li>
             Convert it to TensorFlow.js format using Python:{' '}
@@ -388,7 +387,7 @@ export function AIDetectionPage() {
             <code className="font-mono">VITE_TFJS_MODEL_URL=/models/pothole/model.json</code> in <code className="font-mono">.env</code>, and restart Vite.
           </li>
           <li>
-            Everything runs 100% client-side in your browser on CPU/WebGL — no paid GPU server or API key needed.
+            Inference runs directly in your browser using TensorFlow.js.
           </li>
         </ol>
       </div>

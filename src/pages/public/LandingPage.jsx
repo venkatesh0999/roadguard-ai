@@ -2,17 +2,9 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Camera,
-  MapPin,
-  ShieldCheck,
-  ScanSearch,
-  BarChart3,
-  BellRing,
-  CheckCircle2,
+  Activity,
   ChevronDown,
   Map as MapIcon,
-  Wrench,
-  Sparkles,
   SlidersHorizontal,
 } from 'lucide-react';
 import heroImage from '../../assets/hero-road-ai.jpg';
@@ -22,84 +14,60 @@ import {
   SAMPLE_LANDING_STATS,
   SAMPLE_TESTIMONIALS,
 } from '../../utils/sampleData';
-import { FREE_TIER_LIMITS } from '../../config/constants';
 import { isSupabaseConfigured } from '../../config/supabase';
 
 const LazyPotholeMap = lazy(() =>
   import('../../components/map/PotholeMap').then((m) => ({ default: m.PotholeMap }))
 );
 
-function BeforeAfterIllustration() {
+function BeforeAfterComparison() {
   const [slider, setSlider] = useState(50);
 
   return (
-    <div className="space-y-3">
-      <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 select-none dark:border-navy-700 sm:h-80">
-        {/* AFTER (Repaved smooth road) */}
+    <div className="space-y-2.5">
+      <div className="relative h-72 w-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-900 select-none dark:border-zinc-800 sm:h-80">
+        {/* AFTER */}
         <svg viewBox="0 0 800 400" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="afterAsphalt" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#1f2937" />
-              <stop offset="100%" stopColor="#111827" />
-            </linearGradient>
-          </defs>
-          <rect width="800" height="400" fill="url(#afterAsphalt)" />
-          <rect x="0" y="0" width="800" height="22" fill="#334155" />
-          <rect x="0" y="378" width="800" height="22" fill="#334155" />
-          <line x1="0" y1="200" x2="800" y2="200" stroke="#f8fafc" strokeWidth="10" strokeDasharray="52 38" />
-          <circle cx="670" cy="70" r="26" fill="#10b981" fillOpacity="0.18" stroke="#10b981" strokeWidth="2" />
-          <path d="M658 70l8 8 16-16" stroke="#34d399" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <rect width="800" height="400" fill="#18181b" />
+          <rect x="0" y="0" width="800" height="18" fill="#27272a" />
+          <rect x="0" y="382" width="800" height="18" fill="#27272a" />
+          <line x1="0" y1="200" x2="800" y2="200" stroke="#e4e4e7" strokeWidth="8" strokeDasharray="48 36" />
         </svg>
 
-        {/* BEFORE (Damaged pothole road, clipped by slider) */}
+        {/* BEFORE */}
         <div
           className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - slider}% 0 0)` }}
         >
           <svg viewBox="0 0 800 400" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="beforeAsphalt" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#374151" />
-                <stop offset="100%" stopColor="#1f2937" />
-              </linearGradient>
-            </defs>
-            <rect width="800" height="400" fill="url(#beforeAsphalt)" />
-            <rect x="0" y="0" width="800" height="22" fill="#475569" />
-            <rect x="0" y="378" width="800" height="22" fill="#475569" />
-            <line x1="0" y1="200" x2="800" y2="200" stroke="#cbd5e1" strokeWidth="10" strokeDasharray="52 38" opacity="0.6" />
-            {/* Cracks */}
-            <path d="M220 210 L170 165 M220 210 L260 270 M380 185 L430 140 M355 245 L310 310" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
-            {/* Pothole cavity */}
+            <rect width="800" height="400" fill="#27272a" />
+            <rect x="0" y="0" width="800" height="18" fill="#3f3f46" />
+            <rect x="0" y="382" width="800" height="18" fill="#3f3f46" />
+            <line x1="0" y1="200" x2="800" y2="200" stroke="#a1a1aa" strokeWidth="8" strokeDasharray="48 36" opacity="0.55" />
+            <path d="M220 210 L170 165 M220 210 L260 270 M380 185 L430 140 M355 245 L310 310" stroke="#09090b" strokeWidth="3.5" strokeLinecap="round" />
             <path
               d="M235 190 C260 140, 360 135, 395 180 C435 225, 390 275, 325 270 C255 268, 210 235, 235 190 Z"
-              fill="#0b1120"
-              stroke="#64748b"
-              strokeWidth="6"
+              fill="#09090b"
+              stroke="#52525b"
+              strokeWidth="5"
             />
-            <path
-              d="M265 200 C285 170, 345 168, 370 198 C392 225, 360 250, 320 248 C278 246, 250 225, 265 200 Z"
-              fill="#1e293b"
-            />
-            {/* Subtle detection frame */}
-            <rect x="208" y="128" width="218" height="162" rx="10" fill="none" stroke="#f97316" strokeWidth="3" strokeDasharray="10 6" />
+            <rect x="206" y="128" width="222" height="162" fill="none" stroke="#d97706" strokeWidth="2" strokeDasharray="8 5" />
           </svg>
         </div>
 
-        {/* Labels */}
-        <span className="absolute left-3 top-3 rounded-lg bg-red-600/90 px-2.5 py-1 text-xs font-bold text-white shadow">
-          BEFORE (Damaged)
+        <span className="absolute left-3 top-3 rounded bg-zinc-950/90 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-400">
+          Before
         </span>
-        <span className="absolute right-3 top-3 rounded-lg bg-emerald-600/90 px-2.5 py-1 text-xs font-bold text-white shadow">
-          AFTER (Repaired)
+        <span className="absolute right-3 top-3 rounded bg-zinc-950/90 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+          After
         </span>
 
-        {/* Divider line */}
         <div
-          className="pointer-events-none absolute bottom-0 top-0 w-0.5 bg-white shadow-lg"
+          className="pointer-events-none absolute bottom-0 top-0 w-px bg-white"
           style={{ left: `${slider}%` }}
         >
-          <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-navy-900 shadow-lg">
-            <SlidersHorizontal className="h-4 w-4" />
+          <div className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md border border-zinc-300 bg-white text-zinc-900">
+            <SlidersHorizontal className="h-3.5 w-3.5" />
           </div>
         </div>
 
@@ -113,9 +81,8 @@ function BeforeAfterIllustration() {
           className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
         />
       </div>
-      <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-        Illustrative Demonstration Slider — drag left or right. Real verified before/after photos from
-        Supabase appear here automatically once repairs are resolved.
+      <p className="font-mono text-[11px] text-zinc-500">
+        Illustrative comparison slider. Verified before/after repair images load automatically from Supabase when resolved.
       </p>
     </div>
   );
@@ -139,415 +106,343 @@ export function LandingPage() {
   const stats = hasReports
     ? [
         {
-          label: isSupabaseConfigured ? 'Total Public Reports' : 'Reported Locations (Local)',
+          label: isSupabaseConfigured ? 'Public Reports' : 'Reported (Local)',
           value: String(reports.length),
           suffix: '',
-          note: isSupabaseConfigured ? 'Live database' : 'Browser preview storage',
+          note: isSupabaseConfigured ? 'Supabase PostgreSQL' : 'Browser preview',
         },
         {
-          label: 'Verified & Active',
+          label: 'Verified Active',
           value: String(reports.filter((r) => ['Verified', 'Repair in Progress'].includes(r.report_status)).length),
           suffix: '',
-          note: 'In maintenance pipeline',
+          note: 'In repair workflow',
         },
         {
-          label: 'Resolved Roads',
+          label: 'Resolved',
           value: String(reports.filter((r) => r.report_status === 'Resolved').length),
           suffix: '',
-          note: 'Verified fixed',
+          note: 'Repairs completed',
         },
         {
-          label: 'Critical Hazards',
+          label: 'Critical',
           value: String(reports.filter((r) => r.severity === 'Critical' && r.report_status !== 'Resolved').length),
           suffix: '',
-          note: 'Priority attention',
+          note: 'High priority open',
         },
       ]
     : SAMPLE_LANDING_STATS;
 
   return (
-    <div className="overflow-x-hidden">
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-navy-950 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(43,130,255,0.22),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(15,76,225,0.18),transparent_50%)]" />
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
-          <div className="space-y-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-electric-500/40 bg-electric-500/15 px-3.5 py-1.5 text-xs font-semibold text-electric-200">
-              <Sparkles className="h-3.5 w-3.5 text-electric-400" />
-              100% Free & Open-Source Civic Road Safety Platform
-            </div>
-
-            <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-              Making Every Road <span className="text-electric-400">Safer with AI</span>
-            </h1>
-
-            <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Detect potholes, report damaged roads and help communities build safer roads with
-              intelligent technology. Zero paid APIs, privacy-first database security, and live
-              repair tracking.
+    <div>
+      {/* 1. EDITORIAL HERO SECTION */}
+      <section className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#0B0D11]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
+          <div className="space-y-6 lg:col-span-6">
+            <p className="font-mono text-xs font-medium uppercase tracking-widest text-amber-600 dark:text-amber-500">
+              Municipal Road Surface Intelligence
             </p>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                to="/report"
-                className="inline-flex items-center gap-2 rounded-xl bg-electric-600 px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-electric-500"
-              >
+            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-zinc-950 dark:text-white sm:text-5xl">
+              Identify potholes, dispatch repairs, verify every road.
+            </h1>
+
+            <p className="max-w-lg text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+              RoadGuard connects citizens, two-wheeler riders, and municipal maintenance teams with
+              automated sensor pothole detection, GPS-verified reporting, and live repair tracking.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <Link to="/bike-mode" className="btn-primary">
+                <Activity className="h-4 w-4 text-amber-400 dark:text-amber-600" />
+                Launch Ride Monitor
+              </Link>
+              <Link to="/report" className="btn-secondary">
                 Report a Pothole
-                <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/map"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
               >
                 <MapIcon className="h-4 w-4" />
-                Explore Road Map
-              </Link>
-              <Link
-                to="/register"
-                className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-electric-300 hover:text-white"
-              >
-                Get Started →
+                View map
               </Link>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-slate-400">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                Browser-based TensorFlow.js
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                OpenStreetMap GPS
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                Supabase RLS Security
-              </span>
+            <div className="grid grid-cols-3 gap-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+              <div>
+                <p className="font-mono text-lg font-semibold text-zinc-950 dark:text-white">50 Hz</p>
+                <p className="text-xs text-zinc-500">Motion sampling</p>
+              </div>
+              <div>
+                <p className="font-mono text-lg font-semibold text-zinc-950 dark:text-white">4 Classes</p>
+                <p className="text-xs text-zinc-500">Surface detection</p>
+              </div>
+              <div>
+                <p className="font-mono text-lg font-semibold text-zinc-950 dark:text-white">100 m</p>
+                <p className="text-xs text-zinc-500">Duplicate check</p>
+              </div>
             </div>
           </div>
 
-          <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-white/10 bg-navy-900 shadow-2xl">
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-lg border border-zinc-200 bg-zinc-950 dark:border-zinc-800">
               <img
                 src={heroImage}
-                alt="RoadGuard AI twilight urban road inspection visualization"
-                className="h-full w-full object-cover"
+                alt="Road surface inspection monitoring frame"
+                className="aspect-[16/10] w-full object-cover"
               />
-            </div>
-            <div className="absolute -bottom-5 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-navy-900/95 px-4 py-3 shadow-xl backdrop-blur-md sm:left-6 sm:right-6">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-electric-300">
-                  Visual Illustration
-                </p>
-                <p className="text-xs font-medium text-slate-200">
-                  Modular computer vision ready for custom TF.js pothole models
-                </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 bg-zinc-950 px-4 py-2.5 font-mono text-[11px] text-zinc-400">
+                <span>BIKE SENSOR: 4-CLASS MLP (50 Hz)</span>
+                <span className="text-emerald-400">STATUS: ACTIVE</span>
               </div>
-              <span className="shrink-0 rounded-full bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300">
-                ₹0 Budget
-              </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. HOW IT WORKS */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-electric-600 dark:text-electric-400">
-            Simple Civic Workflow
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-            How RoadGuard AI Works
-          </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-400">
-            From snapping a road hazard photograph to verified asphalt restoration in four transparent steps.
-          </p>
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              step: '01',
-              icon: Camera,
-              title: 'Capture Road Photo',
-              desc: 'Upload a JPG, PNG, or WEBP photograph from your phone or desktop. Images are auto-compressed to save storage.',
-            },
-            {
-              step: '02',
-              icon: ScanSearch,
-              title: 'AI Detection / Mark',
-              desc: 'Analyze with a real browser-based TensorFlow.js model or manually mark damage boxes with full honesty.',
-            },
-            {
-              step: '03',
-              icon: MapPin,
-              title: 'Pin Exact GPS',
-              desc: 'Use device Geolocation or click the OpenStreetMap picker with duplicate report checks within 100 meters.',
-            },
-            {
-              step: '04',
-              icon: Wrench,
-              title: 'Verify & Repair',
-              desc: 'Administrators verify hazards, dispatch repair teams, upload after-repair photos, and update live timelines.',
-            },
-          ].map(({ step, icon: Icon, title, desc }) => (
-            <div key={step} className="card relative p-6 transition-transform hover:-translate-y-1">
-              <span className="absolute right-5 top-5 font-display text-2xl font-extrabold text-slate-100 dark:text-navy-800">
-                {step}
-              </span>
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-electric-50 text-electric-600 dark:bg-electric-500/15 dark:text-electric-400">
-                <Icon className="h-6 w-6" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. PLATFORM FEATURES */}
-      <section className="border-y border-slate-200 bg-white py-20 dark:border-navy-800 dark:bg-navy-900/50">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
-              Built Like a Modern Civic Tech Startup
-            </h2>
-            <p className="mt-3 text-slate-600 dark:text-slate-400">
-              Engineered for 8 GB RAM, Core i5 laptops with no dedicated GPU — fast, secure, and free to operate.
-            </p>
+      {/* 2. METRICS STRIP */}
+      <section className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-[#101318]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="mb-4 flex items-center justify-between">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              Operational Snapshot
+            </span>
+            <span className="font-mono text-[11px] text-zinc-500">
+              {hasReports
+                ? isSupabaseConfigured
+                  ? 'Live Supabase Records'
+                  : 'Local Preview Records'
+                : 'Platform Baseline'}
+            </span>
           </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                icon: ScanSearch,
-                title: 'Modular TF.js Computer Vision',
-                desc: 'Supports YOLO/SSD GraphModels and Keras LayersModels in the browser with lazy loading and an honest manual fallback.',
-              },
-              {
-                icon: MapIcon,
-                title: 'OpenStreetMap & Heatmap',
-                desc: 'Severity-colored markers, density overlay, free Nominatim search, and direct click-to-report pin selection.',
-              },
-              {
-                icon: ShieldCheck,
-                title: 'Strict Row Level Security',
-                desc: 'Citizens only see their own private data. Admin status changes and roles are protected inside PostgreSQL.',
-              },
-              {
-                icon: BellRing,
-                title: 'Realtime Status Notifications',
-                desc: 'Instant database-backed alerts on submission, verification, rejection remarks, repair dispatch, and resolution.',
-              },
-              {
-                icon: BarChart3,
-                title: 'Recharts Analytics & CSV',
-                desc: 'Monthly trends, severity breakdowns, resolution speed metrics, and formula-safe CSV exports for admins.',
-              },
-              {
-                icon: CheckCircle2,
-                title: 'Duplicate Detection & Feedback',
-                desc: 'Haversine GPS check warns citizens about nearby open reports, plus post-repair satisfaction ratings.',
-              },
-            ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 dark:border-navy-800 dark:bg-navy-950/60">
-                <Icon className="h-6 w-6 text-electric-600 dark:text-electric-400" />
-                <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">{title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{desc}</p>
+          <div className="grid grid-cols-2 divide-x divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#14171C] lg:grid-cols-4 lg:divide-y-0">
+            {stats.map((s) => (
+              <div key={s.label} className="p-5">
+                <p className="font-mono text-2xl font-semibold text-zinc-950 tabular-nums dark:text-white">
+                  {s.value}
+                  <span className="text-sm font-normal text-zinc-500">{s.suffix}</span>
+                </p>
+                <p className="mt-1 text-xs font-medium text-zinc-700 dark:text-zinc-300">{s.label}</p>
+                <p className="text-[11px] text-zinc-400">{s.note}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. ROAD DAMAGE MAP PREVIEW */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-electric-600 dark:text-electric-400">
-              Live Community Map
+      {/* 3. CORE WORKFLOW */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mb-10 max-w-xl">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+            Workflow
+          </p>
+          <h2 className="mt-1.5 text-2xl font-bold text-zinc-950 dark:text-white sm:text-3xl">
+            How defects move from street to repair
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              step: '01',
+              title: 'Detect on the move',
+              desc: 'Mount your phone on a bike or scooter. Ride Monitor reads 3-axis acceleration and classifies sharp pothole impacts locally.',
+            },
+            {
+              step: '02',
+              title: 'Document with GPS',
+              desc: 'Capture road photos (auto-compressed before upload) and record verified GPS coordinates with 100 m duplicate checks.',
+            },
+            {
+              step: '03',
+              title: 'Triage & verify',
+              desc: 'Administrators inspect evidence, prioritize critical hazards, verify locations, or reject invalid complaints with remarks.',
+            },
+            {
+              step: '04',
+              title: 'Restore & close',
+              desc: 'Assign field crews, upload before/after repair photographs, notify the reporting citizen, and export CSV analytics.',
+            },
+          ].map(({ step, title, desc }) => (
+            <div key={step} className="bg-white p-6 dark:bg-[#14171C]">
+              <span className="font-mono text-xs font-semibold text-amber-600 dark:text-amber-500">
+                {step}
+              </span>
+              <h3 className="mt-3 text-base font-semibold text-zinc-950 dark:text-white">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. BIKE RIDE DETECTOR CALLOUT */}
+      <section className="border-y border-zinc-200 bg-white py-16 dark:border-zinc-800 dark:bg-[#101318]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="space-y-4 lg:col-span-6">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-500">
+              On-Device Sensor Model • v1.0
             </p>
-            <h2 className="mt-1 font-display text-3xl font-extrabold text-slate-900 dark:text-white">
-              Explore Reported Road Damage
+            <h2 className="text-2xl font-bold text-zinc-950 dark:text-white sm:text-3xl">
+              Automatic pothole detection when riding over road damage
+            </h2>
+            <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              RoadGuard ships a trained TensorFlow.js neural network (~10 KB weights) that runs
+              directly on your phone or laptop CPU. Every 1-second accelerometer window is evaluated
+              using 9 physics features (peak drop, rebound, vertical jerk, crest factor, horizontal
+              ratio, and drop duration) to separate potholes from speed breakers and normal braking.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link to="/bike-mode" className="btn-primary">
+                Open Ride Monitor
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link to="/ai-detection" className="btn-secondary">
+                Photo Vision Studio
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-[#14171C]">
+              <div className="border-b border-zinc-200 px-4 py-2.5 font-mono text-[11px] font-semibold uppercase text-zinc-500 dark:border-zinc-800">
+                Trained Classes & Confusion Matrix (n = 720 val)
+              </div>
+              <table className="w-full text-left font-mono text-xs">
+                <thead className="border-b border-zinc-200 text-zinc-500 dark:border-zinc-800">
+                  <tr>
+                    <th className="px-4 py-2.5">Surface Class</th>
+                    <th className="px-4 py-2.5 text-right">Correct</th>
+                    <th className="px-4 py-2.5 text-right">Recall</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                  {[
+                    { name: 'smooth_road', ok: '180 / 180', pct: '100.0%' },
+                    { name: 'rough_road', ok: '180 / 183', pct: '98.4%' },
+                    { name: 'speed_breaker', ok: '173 / 173', pct: '100.0%' },
+                    { name: 'pothole', ok: '182 / 184', pct: '98.9%' },
+                  ].map((r) => (
+                    <tr key={r.name} className="bg-white dark:bg-[#0B0D11]">
+                      <td className="px-4 py-2.5 font-medium text-zinc-900 dark:text-zinc-100">{r.name}</td>
+                      <td className="px-4 py-2.5 text-right text-zinc-600 dark:text-zinc-400">{r.ok}</td>
+                      <td className="px-4 py-2.5 text-right font-semibold text-emerald-700 dark:text-emerald-400">{r.pct}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. MAP PREVIEW */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              Geospatial View
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-zinc-950 dark:text-white">
+              Community damage map
             </h2>
           </div>
           <Link to="/map" className="btn-secondary text-xs">
-            Open Fullscreen Map
+            Open full map
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
         <Suspense
           fallback={
-            <div className="card flex h-[400px] items-center justify-center text-sm text-slate-500">
-              Loading interactive OpenStreetMap...
+            <div className="card flex h-[380px] items-center justify-center text-xs text-zinc-500">
+              Loading OpenStreetMap...
             </div>
           }
         >
-          <LazyPotholeMap reports={reports} height="400px" interactive={false} />
+          <LazyPotholeMap reports={reports} height="380px" interactive={false} />
         </Suspense>
-        <p className="mt-2.5 text-xs text-slate-500 dark:text-slate-400">
-          {reports.length > 0
-            ? `Showing ${reports.length} reported location${reports.length > 1 ? 's' : ''} with no personal information exposed.`
-            : 'No public reports submitted yet. Be the first citizen to report a road hazard using real GPS coordinates!'}
-        </p>
       </section>
 
-      {/* 5. ROAD SAFETY STATISTICS */}
-      <section className="bg-navy-900 py-16 text-white">
+      {/* 6. BEFORE & AFTER */}
+      <section className="border-t border-zinc-200 bg-white py-16 dark:border-zinc-800 dark:bg-[#101318]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              Verification
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-zinc-950 dark:text-white">
+              Before and after repair comparison
+            </h2>
+          </div>
+          {showcase.length > 0 ? (
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {showcase.map((item) => (
+                <div key={item.report_id} className="card overflow-hidden">
+                  <div className="grid grid-cols-2 gap-px bg-zinc-200 dark:bg-zinc-800">
+                    <img src={item.before_image_url} alt="Before repair" className="h-44 w-full object-cover" />
+                    <img src={item.after_image_url} alt="After repair" className="h-44 w-full object-cover" />
+                  </div>
+                  <div className="p-4">
+                    <p className="font-mono text-[11px] text-zinc-500">{item.report_code}</p>
+                    <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">{item.title}</h3>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <BeforeAfterComparison />
+          )}
+        </div>
+      </section>
+
+      {/* 7. DEMO TESTIMONIALS */}
+      <section className="border-t border-zinc-200 py-16 dark:border-zinc-800">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-2xl font-bold sm:text-3xl">
-              Platform Metrics at a Glance
-            </h2>
-            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">
-              {hasReports
-                ? isSupabaseConfigured
-                  ? 'Live Supabase Records'
-                  : 'Local Preview Records'
-                : 'Platform Overview (No Live Reports Yet)'}
+            <h2 className="text-2xl font-bold text-zinc-950 dark:text-white">Example use cases</h2>
+            <span className="rounded border border-amber-300 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+              Demo content
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <p className="font-display text-3xl font-extrabold text-electric-400 sm:text-4xl">
-                  {s.value}
-                  <span className="text-lg font-semibold text-white">{s.suffix}</span>
-                </p>
-                <p className="mt-2 text-sm font-semibold text-white">{s.label}</p>
-                <p className="mt-0.5 text-xs text-slate-400">{s.note}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. BEFORE & AFTER REPAIR SHOWCASE */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-            Accountable Maintenance
-          </p>
-          <h2 className="mt-1 font-display text-3xl font-extrabold text-slate-900 dark:text-white">
-            Before & After Repair Showcase
-          </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            Every resolved complaint can include verified before-and-after photography for full civic transparency.
-          </p>
-        </div>
-
-        {showcase.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {showcase.map((item) => (
-              <div key={item.report_id} className="card overflow-hidden">
-                <div className="grid grid-cols-2 gap-px bg-slate-200 dark:bg-navy-800">
-                  <div className="relative bg-slate-900">
-                    <img src={item.before_image_url} alt="Before repair" className="h-48 w-full object-cover" />
-                    <span className="absolute left-2 top-2 rounded bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white">BEFORE</span>
-                  </div>
-                  <div className="relative bg-slate-900">
-                    <img src={item.after_image_url} alt="After repair" className="h-48 w-full object-cover" />
-                    <span className="absolute left-2 top-2 rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white">AFTER</span>
-                  </div>
-                </div>
-                <div className="p-4">
-                  <p className="text-xs font-mono text-electric-600">{item.report_code}</p>
-                  <h3 className="font-bold text-slate-900 dark:text-white">{item.title}</h3>
-                  <p className="text-xs text-slate-500">{item.city || item.category}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="mx-auto max-w-3xl">
-            <BeforeAfterIllustration />
-          </div>
-        )}
-      </section>
-
-      {/* 7. CITIZEN TESTIMONIALS (CLEARLY LABELLED DEMO CONTENT) */}
-      <section className="border-y border-slate-200 bg-white py-20 dark:border-navy-800 dark:bg-navy-900/50">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-10 max-w-2xl text-center">
-            <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
-              Clearly Labelled Demo Content
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-slate-900 dark:text-white">
-              Community Experience Preview
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {SAMPLE_TESTIMONIALS.map((t) => (
-              <div key={t.id} className="card p-6">
-                <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              <blockquote key={t.id} className="card flex flex-col justify-between p-5">
+                <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
                   &ldquo;{t.quote}&rdquo;
                 </p>
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-navy-800">
-                  <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">{t.name}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{t.role}</p>
-                  </div>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500 dark:bg-navy-800 dark:text-slate-400">
-                    SAMPLE
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FREE-TIER TRANSPARENCY */}
-      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="card p-6 sm:p-8">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-            ₹0 Budget & Free-Tier Limits Transparency
-          </h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            No credit card required. Here are the real limits of each free-tier service used by RoadGuard AI.
-          </p>
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {FREE_TIER_LIMITS.map((item) => (
-              <div
-                key={item.service}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-navy-800 dark:bg-navy-950/60"
-              >
-                <p className="text-sm font-bold text-slate-900 dark:text-white">{item.service}</p>
-                <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">{item.limit}</p>
-              </div>
+                <footer className="mt-4 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+                  <p className="text-xs font-semibold text-zinc-900 dark:text-white">{t.name}</p>
+                  <p className="text-[11px] text-zinc-500">{t.role}</p>
+                </footer>
+              </blockquote>
             ))}
           </div>
         </div>
       </section>
 
       {/* 8. FAQ */}
-      <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-        <h2 className="text-center font-display text-3xl font-extrabold text-slate-900 dark:text-white">
-          Frequently Asked Questions
-        </h2>
-        <div className="mt-8 space-y-3">
+      <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+        <h2 className="text-2xl font-bold text-zinc-950 dark:text-white">FAQ</h2>
+        <div className="mt-6 divide-y divide-zinc-200 rounded-lg border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#14171C]">
           {LANDING_FAQS.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
-              <div key={faq.q} className="card overflow-hidden">
+              <div key={faq.q}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-slate-900 dark:text-white"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium text-zinc-900 dark:text-white"
                 >
-                  <span className="text-sm sm:text-base">{faq.q}</span>
+                  <span>{faq.q}</span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-slate-400 transition-transform ${
+                    className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="border-t border-slate-100 px-5 pb-4 pt-3 text-sm leading-relaxed text-slate-600 dark:border-navy-800 dark:text-slate-400">
+                  <div className="px-5 pb-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                     {faq.a}
                   </div>
                 )}
@@ -557,23 +452,22 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 9. FINAL CTA */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-electric-900 to-electric-700 px-6 py-14 text-center text-white shadow-xl sm:px-12">
-          <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
-            Ready to Make Your Neighborhood Roads Safer?
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-electric-100 sm:text-base">
-            Create your free citizen account, report road damage with real GPS coordinates, and track
-            every repair update transparently.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/register" className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-navy-900 hover:bg-slate-100">
-              Create Free Account
+      {/* 10. FINAL CTA */}
+      <section className="border-t border-zinc-200 bg-zinc-950 py-14 text-white dark:border-zinc-800">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+          <div>
+            <h2 className="text-2xl font-bold">Start logging road hazards today</h2>
+            <p className="mt-1 text-sm text-zinc-400">
+              GPS-verified reporting, automatic two-wheeler pothole detection, and live repair history.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <Link to="/register" className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200">
+              Create account
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link to="/map" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10">
-              Explore Road Map
+            <Link to="/bike-mode" className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-5 py-2.5 text-sm font-medium text-zinc-100 hover:bg-zinc-900">
+              Try Ride Monitor
             </Link>
           </div>
         </div>

@@ -99,8 +99,8 @@ export function RegisterPage() {
           <h1 className="font-display text-2xl font-extrabold text-slate-900 dark:text-white">
             Create Your Free Account
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Join citizens reporting and tracking road repairs with zero fees.
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            Report road hazards, monitor rides, and track verified repairs.
           </p>
         </div>
 

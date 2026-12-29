@@ -1,76 +1,66 @@
-import { ShieldCheck, Cpu, MapPin, HeartHandshake } from 'lucide-react';
+import { ShieldCheck, Activity, MapPin, Wrench } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { FREE_TIER_LIMITS } from '../../config/constants';
 
 export function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-12 px-4 py-14 sm:px-6 lg:px-8">
-      <div className="space-y-4 text-center">
-        <h1 className="font-display text-4xl font-extrabold text-slate-900 dark:text-white">
-          About RoadGuard AI
+      <div className="space-y-3 border-b border-zinc-200 pb-8 dark:border-zinc-800">
+        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-500">
+          About RoadGuard
+        </p>
+        <h1 className="text-3xl font-bold text-zinc-950 dark:text-white sm:text-4xl">
+          Practical road safety monitoring for cities and commuters.
         </h1>
-        <p className="mx-auto max-w-2xl text-base text-slate-600 dark:text-slate-400">
-          RoadGuard AI was designed to make road safety reporting accessible, transparent, and
-          completely free to deploy for communities, student teams, and civic organizations.
+        <p className="max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          RoadGuard helps citizens document damaged roads, enables two-wheeler riders to detect
+          potholes automatically while riding, and gives maintenance teams a clean workflow from
+          verification through completed repair.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {[
           {
-            icon: HeartHandshake,
-            title: 'Zero-Budget Mission',
-            desc: 'Built entirely on open-source libraries and generous free tiers with no credit card required — removing financial barriers to civic safety tech.',
-          },
-          {
-            icon: Cpu,
-            title: 'Honest Browser AI',
-            desc: 'Powered by a modular TensorFlow.js integration that runs locally on standard CPUs. We never fabricate detection scores when a model is absent.',
+            icon: Activity,
+            title: 'Ride-Mode Sensor Detection',
+            desc: 'Processes 3-axis accelerometer signals directly on your device to distinguish sharp pothole impacts from speed breakers and smooth asphalt.',
           },
           {
             icon: MapPin,
-            title: 'Open Geospatial Data',
-            desc: 'Uses Leaflet, React Leaflet, and OpenStreetMap with browser Geolocation so coordinates remain verifiable and free from proprietary lock-in.',
+            title: 'Verified Geospatial Records',
+            desc: 'Every report captures explicit GPS coordinates with automatic 100-meter duplicate checks so field crews receive accurate hazard locations.',
+          },
+          {
+            icon: Wrench,
+            title: 'End-to-End Repair Tracking',
+            desc: 'Citizens track every complaint from initial submission through team dispatch, before-and-after repair photography, and post-repair verification.',
           },
           {
             icon: ShieldCheck,
-            title: 'Security by Architecture',
-            desc: 'Supabase Row Level Security separates private citizen profiles from public road hazard coordinates and locks official status controls to admins.',
+            title: 'Privacy & Role Isolation',
+            desc: 'Personal contact details remain strictly private. The public map displays only hazard locations, categories, severities, and repair statuses.',
           },
         ].map(({ icon: Icon, title, desc }) => (
           <div key={title} className="card p-6">
-            <Icon className="h-6 w-6 text-electric-600 dark:text-electric-400" />
-            <h2 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">{title}</h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{desc}</p>
+            <Icon className="h-5 w-5 text-amber-600 dark:text-amber-500" />
+            <h2 className="mt-3 text-base font-semibold text-zinc-950 dark:text-white">{title}</h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{desc}</p>
           </div>
         ))}
       </div>
 
-      <div className="card p-6 sm:p-8">
-        <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-          Technology Stack & Free-Tier Limits
-        </h2>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-navy-800">
-                <th className="py-3 font-semibold text-slate-700 dark:text-slate-300">Service</th>
-                <th className="py-3 font-semibold text-slate-700 dark:text-slate-300">Free-Tier Allowance</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-navy-800">
-              {FREE_TIER_LIMITS.map((row) => (
-                <tr key={row.service}>
-                  <td className="py-3 font-medium text-slate-900 dark:text-white">{row.service}</td>
-                  <td className="py-3 text-slate-600 dark:text-slate-400">{row.limit}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <div className="card flex flex-wrap items-center justify-between gap-4 p-6">
+        <div>
+          <h2 className="text-base font-semibold text-zinc-950 dark:text-white">
+            Ready to report or monitor road conditions?
+          </h2>
+          <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+            Start with Ride Monitor on a phone mount or submit a photo report with GPS.
+          </p>
         </div>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link to="/report" className="btn-primary">Report Road Damage</Link>
-          <Link to="/contact" className="btn-secondary">Contact Team</Link>
+        <div className="flex flex-wrap gap-2.5">
+          <Link to="/bike-mode" className="btn-primary text-xs">Ride Monitor</Link>
+          <Link to="/contact" className="btn-secondary text-xs">Contact</Link>
         </div>
       </div>
     </div>

@@ -31,9 +31,9 @@ export function ReportPotholePage() {
   const [title, setTitle] = useState(carried.suggestedTitle || '');
   const [description, setDescription] = useState(carried.suggestedDescription || '');
   const [category, setCategory] = useState(carried.suggestedCategory || 'Pothole');
-  const [severity, setSeverity] = useState('Medium');
-  const [latitude, setLatitude] = useState(paramLat);
-  const [longitude, setLongitude] = useState(paramLng);
+  const [severity, setSeverity] = useState(carried.suggestedSeverity || 'Medium');
+  const [latitude, setLatitude] = useState(paramLat || carried.latitude || '');
+  const [longitude, setLongitude] = useState(paramLng || carried.longitude || '');
   const [address, setAddress] = useState('');
   const [landmark, setLandmark] = useState('');
   const [city, setCity] = useState('');

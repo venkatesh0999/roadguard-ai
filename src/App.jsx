@@ -54,6 +54,9 @@ const ReportPotholePage = lazy(() =>
 const AIDetectionPage = lazy(() =>
   import('./pages/citizen/AIDetectionPage').then((m) => ({ default: m.AIDetectionPage }))
 );
+const BikeRideMonitorPage = lazy(() =>
+  import('./pages/citizen/BikeRideMonitorPage').then((m) => ({ default: m.BikeRideMonitorPage }))
+);
 const MapPage = lazy(() =>
   import('./pages/citizen/MapPage').then((m) => ({ default: m.MapPage }))
 );
@@ -106,6 +109,7 @@ export function App() {
                     <Route element={<PublicLayout />}>
                       <Route path="/" element={<LandingPage />} />
                       <Route path="/map" element={<MapPage />} />
+                      <Route path="/bike-mode" element={<BikeRideMonitorPage />} />
                       <Route path="/ai-detection" element={<AIDetectionPage />} />
                       <Route path="/about" element={<AboutPage />} />
                       <Route path="/contact" element={<ContactPage />} />

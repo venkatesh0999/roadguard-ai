@@ -17,9 +17,7 @@ export function SupabaseNotice({ compact = false }) {
         <p className="leading-snug">
           <span className="font-semibold">Local Preview Mode:</span> Supabase credentials are not set
           in <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px] dark:bg-amber-500/20">.env</code>{' '}
-          yet. Data is saved only in your browser&apos;s localStorage. Follow{' '}
-          <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px] dark:bg-amber-500/20">README.md</code>{' '}
-          to connect your free Supabase project (₹0, no card required).
+          yet. Changes are stored only in this browser until database credentials are connected.
         </p>
       </div>
       <button

@@ -17,8 +17,8 @@ export function TermsPage() {
       body: 'Authorized administrators reserve the right to verify, update, or reject duplicate, inaccurate, or out-of-scope reports with recorded remarks.',
     },
     {
-      title: '5. Free-Tier Availability',
-      body: 'This platform runs on free-tier infrastructure (Supabase, OpenStreetMap, Vercel Hobby). Service availability is subject to each provider’s published fair-use limits and quotas.',
+      title: '5. Service Availability',
+      body: 'RoadGuard is provided on a best-effort basis. Sensor detection accuracy depends on device hardware, mounting stability, and road conditions.',
     },
   ];
 

@@ -1,16 +1,12 @@
 /**
- * CLEARLY LABELLED SAMPLE / DEMONSTRATION DATA
- * Only used for:
- *  1. Landing page demo testimonials & sample statistics when no live DB records exist
- *  2. Optional one-click local UI preview when Supabase is NOT configured
- * NEVER inserted into Supabase and NEVER mixed with real database reports.
+ * Clearly labelled sample / demonstration content for landing page preview.
  */
 
 export const SAMPLE_TESTIMONIALS = [
   {
     id: 'demo-t1',
     name: 'Ananya Deshmukh',
-    role: 'Daily Commuter (Demo)',
+    role: 'Daily Commuter (Sample)',
     quote:
       'Reporting a deep pothole near my office took under a minute with GPS auto-detect. Tracking every status update kept our neighborhood informed.',
     isDemo: true,
@@ -18,53 +14,49 @@ export const SAMPLE_TESTIMONIALS = [
   {
     id: 'demo-t2',
     name: 'Rohan Kulkarni',
-    role: 'Civic Volunteer (Demo)',
+    role: 'Two-Wheeler Rider (Sample)',
     quote:
-      'The interactive map helped our resident group spot recurring waterlogging zones before monsoon season without duplicating complaints.',
+      'Ride Monitor caught two sharp potholes on my morning route automatically and saved exact locations without me touching the screen.',
     isDemo: true,
   },
   {
     id: 'demo-t3',
     name: 'Meera Nair',
-    role: 'Municipal Planner Concept (Demo)',
+    role: 'Operations Coordinator (Sample)',
     quote:
-      'Having severity filters, before-and-after repair logs, and CSV exports in one free dashboard streamlines road maintenance workflows.',
+      'Severity filters, duplicate proximity checks, before-and-after repair logs, and CSV exports keep maintenance triage organized.',
     isDemo: true,
   },
 ];
 
 export const LANDING_FAQS = [
   {
-    q: 'Is RoadGuard AI really free to run and deploy?',
-    a: 'Yes. The entire stack is designed for a ₹0 budget using React, Tailwind CSS, Leaflet + OpenStreetMap, Supabase free tier (no credit card required), Recharts, browser-based TensorFlow.js, and Vercel Hobby free static hosting.',
+    q: 'How does automatic pothole detection work while riding a bike?',
+    a: 'Open Ride Monitor on a phone securely mounted to your bike or scooter. RoadGuard samples the device accelerometer at ~50 Hz, removes gravity, and runs an on-device neural network every second to separate sharp pothole impacts from speed breakers, rough patches, and normal braking.',
   },
   {
-    q: 'How does the AI pothole detection work?',
-    a: 'RoadGuard AI uses a modular TensorFlow.js browser inference engine so no paid AI API or GPU is required. When you load a real trained pothole detection model.json (YOLO/SSD GraphModel or Keras LayersModel), bounding boxes and confidence scores run locally in your browser. If no trained model is loaded yet, the app stays honest—it never fabricates AI scores—and gives you an interactive manual annotation fallback.',
+    q: 'Does Ride Monitor work safely without looking at the screen?',
+    a: 'Yes. Start a ride before setting off, mount the phone securely, and optionally enable the audio alert chime. Detected impacts are logged automatically with GPS coordinates and cooldown debouncing so you can review and submit reports after parking.',
   },
   {
-    q: 'Do I need a dedicated graphics card (GPU) to use this app?',
-    a: 'No. Everything runs smoothly in a standard browser on an Intel Core i5 laptop with 8 GB RAM and integrated graphics. Heavy modules like maps, charts, and TensorFlow.js are lazy-loaded only when you visit those pages.',
+    q: 'Can I also analyze road photographs?',
+    a: 'Yes. Photo Analysis supports browser-based TensorFlow.js object detection models (YOLO/SSD or Keras) and provides manual region marking when confirming damage before submitting a report.',
   },
   {
     q: 'How is my privacy protected when reporting a pothole?',
-    a: 'Supabase Row Level Security ensures citizens can only read their own private report details, remarks, and profile information. The public community map uses a safe database function that exposes only road coordinates, damage category, severity, status, and photo—never your email, phone number, or user ID.',
+    a: 'Database row-level security restricts personal details and private reports strictly to the account owner and authorized administrators. The public community map displays only road coordinates, damage category, severity, status, and evidence photos.',
   },
   {
-    q: 'How do administrators verify reports and update repairs?',
-    a: 'Authorized admin accounts (assigned directly in the database—never from the signup form) get access to the Admin Dashboard to review evidence, verify or reject complaints with reasons, assign repair teams, upload before-and-after photos, and export CSV analytics.',
-  },
-  {
-    q: 'What are the free-tier limits I should know about?',
-    a: 'Supabase Free includes 500 MB database storage, 1 GB file storage, and 50,000 monthly active users. Images are compressed automatically in the browser before upload to preserve storage space. OpenStreetMap/Nominatim geocoding is free under community fair-use rate limits.',
+    q: 'How do administrators verify reports and manage repairs?',
+    a: 'Authorized administrators review incoming reports, verify hazards or reject invalid/duplicate entries with remarks, assign repair teams, upload before-and-after photos, and export CSV analytics.',
   },
 ];
 
 export const SAMPLE_LANDING_STATS = [
-  { label: 'Potholes Categorized', value: '6', suffix: ' types', note: 'Damage taxonomy' },
-  { label: 'Workflow Stages', value: '6', suffix: ' steps', note: 'Submitted → Resolved' },
-  { label: 'Running Budget', value: '₹0', suffix: '', note: '100% free-tier stack' },
-  { label: 'Privacy Guardrails', value: 'RLS', suffix: ' enforced', note: 'Database-level security' },
+  { label: 'Damage Categories', value: '6', suffix: '', note: 'Standard taxonomy' },
+  { label: 'Workflow Stages', value: '6', suffix: '', note: 'Submitted to resolved' },
+  { label: 'Sensor Classes', value: '4', suffix: '', note: 'Two-wheeler ML model' },
+  { label: 'Duplicate Radius', value: '100', suffix: 'm', note: 'Automatic proximity check' },
 ];
 
 export const SAMPLE_ANALYTICS_PREVIEW = [

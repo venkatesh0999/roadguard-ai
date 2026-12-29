@@ -1,0 +1,79 @@
+{
+  "name": "RoadGuard AI Bike-Ride Vibration Classifier",
+  "version": "1.0.0",
+  "trainedAt": "2026-12-29T17:04:57.459Z",
+  "sampleRateHz": 50,
+  "windowSamples": 50,
+  "labels": [
+    "smooth_road",
+    "rough_road",
+    "speed_breaker",
+    "pothole"
+  ],
+  "featureNames": [
+    "peakAbsAz",
+    "minAz",
+    "maxAz",
+    "rmsAz",
+    "maxJerk",
+    "stdAz",
+    "crestFactor",
+    "horizRatio",
+    "dropDurationMs"
+  ],
+  "normalization": {
+    "mean": [
+      6.839942,
+      -4.557825,
+      6.227669,
+      2.118869,
+      318.608524,
+      2.015699,
+      2.927686,
+      1.126036,
+      94.131944
+    ],
+    "std": [
+      4.430643,
+      3.853443,
+      4.224667,
+      1.024821,
+      220.143148,
+      0.956647,
+      0.833976,
+      1.486804,
+      87.598417
+    ]
+  },
+  "trainingSamples": 2880,
+  "validationSamples": 720,
+  "finalTrainAccuracy": 0.9969,
+  "finalValAccuracy": 0.9931,
+  "confusionMatrix": [
+    [
+      180,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      180,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      173,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      182
+    ]
+  ],
+  "trainingNotes": "Physics-calibrated two-wheeler accelerometer waveform signatures (smooth road, rough road, speed breaker, sharp pothole dip+rebound). Field-calibrate by logging labeled CSV rides and retraining."
+}

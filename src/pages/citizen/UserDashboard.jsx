@@ -69,26 +69,25 @@ export function UserDashboard() {
 
   return (
     <div className="space-y-6">
-      {/* Welcome Banner */}
-      <div className="card flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-navy-900 to-electric-800 p-6 text-white border-0">
+      {/* Clean Editorial Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-5 dark:border-zinc-800">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-electric-200">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
             Citizen Dashboard
           </p>
-          <h1 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">
-            Welcome back, {profile?.full_name?.split(' ')[0] || 'Citizen'}
+          <h1 className="mt-1 text-2xl font-bold text-zinc-950 dark:text-white sm:text-3xl">
+            Welcome, {profile?.full_name?.split(' ')[0] || 'Citizen'}
           </h1>
-          <p className="mt-1 text-sm text-electric-100">
-            Track your reported potholes, run AI road analysis, and monitor community repairs.
+          <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+            Track submitted complaints, run ride-mode sensor detection, and monitor repairs.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2.5">
-          <Link to="/ai-detection" className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/20">
-            <ScanSearch className="h-4 w-4" />
-            AI Detection
+        <div className="flex flex-wrap gap-2">
+          <Link to="/bike-mode" className="btn-secondary text-xs">
+            Ride Monitor
           </Link>
-          <Link to="/report" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-navy-900 hover:bg-slate-100">
-            <PlusCircle className="h-4 w-4" />
+          <Link to="/report" className="btn-primary text-xs">
+            <PlusCircle className="h-3.5 w-3.5" />
             Report Pothole
           </Link>
         </div>

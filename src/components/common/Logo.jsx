@@ -1,55 +1,52 @@
 import { Link } from 'react-router-dom';
-import { APP_NAME } from '../../config/constants';
 
 export function Logo({ to = '/', size = 'md', showTagline = false, inverted = false }) {
   const iconSizes = {
-    sm: 'h-8 w-8',
-    md: 'h-9 w-9',
-    lg: 'h-11 w-11',
+    sm: 'h-7 w-7',
+    md: 'h-8 w-8',
+    lg: 'h-9 w-9',
   };
 
   const content = (
     <span className="inline-flex items-center gap-2.5 select-none">
       <svg
         className={`${iconSizes[size] || iconSizes.md} shrink-0`}
-        viewBox="0 0 64 64"
+        viewBox="0 0 32 32"
         fill="none"
         aria-hidden="true"
       >
-        <rect width="64" height="64" rx="16" fill="#0B1628" />
-        <path
-          d="M32 8L52 17V31C52 43.2 43.4 53.6 32 56C20.6 53.6 12 43.2 12 31V17L32 8Z"
-          fill="#132440"
-          stroke="#2B82FF"
-          strokeWidth="2.8"
+        <rect
+          width="32"
+          height="32"
+          rx="6"
+          fill={inverted ? '#FFFFFF' : '#111827'}
+          className={inverted ? '' : 'dark:fill-white'}
         />
         <path
-          d="M25 46L29.5 20H34.5L39 46"
-          stroke="#FFFFFF"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          d="M9 24L13.5 8H18.5L23 24"
+          stroke={inverted ? '#111827' : '#FFFFFF'}
+          className={inverted ? '' : 'dark:stroke-zinc-950'}
+          strokeWidth="2.2"
+          strokeLinecap="square"
         />
-        <line x1="32" y1="25" x2="32" y2="29" stroke="#59A8FF" strokeWidth="2.8" strokeLinecap="round" />
-        <line x1="32" y1="34" x2="32" y2="39" stroke="#59A8FF" strokeWidth="2.8" strokeLinecap="round" />
-        <circle cx="44" cy="22" r="4.5" fill="#22C55E" />
+        <line x1="16" y1="11.5" x2="16" y2="15" stroke="#D97706" strokeWidth="2.2" />
+        <line x1="16" y1="18.5" x2="16" y2="22" stroke="#D97706" strokeWidth="2.2" />
       </svg>
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-lg font-extrabold tracking-tight ${
-            inverted ? 'text-white' : 'text-navy-900 dark:text-white'
+          className={`text-[15px] font-bold tracking-tight ${
+            inverted ? 'text-white' : 'text-zinc-900 dark:text-white'
           }`}
         >
-          {APP_NAME.replace(' AI', '')}{' '}
-          <span className="text-electric-500">AI</span>
+          RoadGuard
         </span>
         {showTagline && (
           <span
-            className={`mt-0.5 text-[10px] font-medium tracking-wide ${
-              inverted ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'
+            className={`mt-0.5 font-mono text-[10px] uppercase tracking-wider ${
+              inverted ? 'text-zinc-400' : 'text-zinc-500 dark:text-zinc-400'
             }`}
           >
-            Safer Roads Together
+            Road Safety Ops
           </span>
         )}
       </span>

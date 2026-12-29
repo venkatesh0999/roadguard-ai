@@ -36,7 +36,7 @@ export function ContactPage() {
         <div className="space-y-4 md:col-span-2">
           {[
             { icon: Mail, label: 'Email', value: 'Configure your contact email in src/pages/public/ContactPage.jsx' },
-            { icon: MapPin, label: 'Deployment', value: 'Open-source, self-hostable globally on Vercel Free Tier' },
+            { icon: MapPin, label: 'Coverage', value: 'City-wide citizen & fleet reporting' },
             { icon: Clock, label: 'Community Support', value: 'Via GitHub Issues & project README documentation' },
           ].map(({ icon: Icon, label, value }) => (
             <div key={label} className="card flex items-start gap-3 p-5">
@@ -56,9 +56,8 @@ export function ContactPage() {
             <div className="space-y-4 py-8 text-center">
               <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-500" />
               <h2 className="text-xl font-bold text-slate-900 dark:text-white">Message Ready</h2>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
-                Because this project uses a ₹0 static frontend without a paid email API, no server
-                email was sent automatically. Use the button below to send via your email app.
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                Your inquiry is drafted and ready to send using your default email client.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
                 <a href={mailtoHref} className="btn-primary">
