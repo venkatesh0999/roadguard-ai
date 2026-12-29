@@ -36,26 +36,28 @@ SET
 DROP POLICY IF EXISTS "Public read road-images" ON storage.objects;
 CREATE POLICY "Public read road-images"
   ON storage.objects FOR SELECT
+  TO public
   USING (bucket_id = 'road-images');
 
 -- Authenticated users upload only into their own user_id folder
 DROP POLICY IF EXISTS "Authenticated users upload own road-images" ON storage.objects;
 CREATE POLICY "Authenticated users upload own road-images"
   ON storage.objects FOR INSERT
+  TO authenticated
   WITH CHECK (
     bucket_id = 'road-images'
-    AND auth.role() = 'authenticated'
-    AND (storage.foldername(name))[1] = auth.uid()::TEXT
+    AND (storage.foldername(name))[1] = (select auth.uid())::TEXT
   );
 
 -- Users can delete only their own road images (admins can delete any)
 DROP POLICY IF EXISTS "Users delete own road-images" ON storage.objects;
 CREATE POLICY "Users delete own road-images"
   ON storage.objects FOR DELETE
+  TO authenticated
   USING (
     bucket_id = 'road-images'
     AND (
-      (storage.foldername(name))[1] = auth.uid()::TEXT
+      (storage.foldername(name))[1] = (select auth.uid())::TEXT
       OR public.is_admin()
     )
   );
@@ -64,11 +66,13 @@ CREATE POLICY "Users delete own road-images"
 DROP POLICY IF EXISTS "Public read repair-images" ON storage.objects;
 CREATE POLICY "Public read repair-images"
   ON storage.objects FOR SELECT
+  TO public
   USING (bucket_id = 'repair-images');
 
--- Only admins can upload/delete repair verification images
+-- Only admins can upload/update/delete repair verification images
 DROP POLICY IF EXISTS "Admins manage repair-images" ON storage.objects;
 CREATE POLICY "Admins manage repair-images"
   ON storage.objects FOR ALL
+  TO authenticated
   USING (bucket_id = 'repair-images' AND public.is_admin())
   WITH CHECK (bucket_id = 'repair-images' AND public.is_admin());

@@ -167,6 +167,7 @@ CREATE TABLE IF NOT EXISTS public.repair_feedback (
 CREATE OR REPLACE FUNCTION public.handle_updated_at()
 RETURNS TRIGGER
 LANGUAGE plpgsql
+SET search_path = public
 AS $$
 BEGIN
   NEW.updated_at = NOW();
@@ -193,6 +194,7 @@ CREATE TRIGGER trg_repair_records_updated_at
 CREATE OR REPLACE FUNCTION public.generate_report_code()
 RETURNS TRIGGER
 LANGUAGE plpgsql
+SET search_path = public
 AS $$
 BEGIN
   IF NEW.report_code IS NULL OR NEW.report_code = '' THEN
