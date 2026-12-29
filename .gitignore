@@ -6,6 +6,9 @@ node_modules
 .env.local
 .env.*.local
 
+# Vercel local link metadata
+.vercel
+
 # Production build
 dist
 dist-ssr
