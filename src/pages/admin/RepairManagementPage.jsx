@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Wrench, Plus, X, Upload } from 'lucide-react';
+import { Wrench, Plus, X, Upload, Navigation } from 'lucide-react';
+import { getGoogleMapsDirectionsUrl } from '../../utils/geo';
 import {
   getAllRepairRecordsAdmin,
   getAllReportsAdmin,
@@ -174,14 +175,27 @@ export function RepairManagementPage() {
 
               {rec.repair_notes && <p className="text-xs text-slate-600 dark:text-slate-400">{rec.repair_notes}</p>}
 
-              <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs dark:border-navy-800">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs dark:border-navy-800">
                 <div className="flex items-center gap-2">
                   <span className="text-slate-400">Report:</span>
                   <StatusBadge status={rec.reports?.report_status} />
                 </div>
-                <button type="button" onClick={() => openEdit(rec)} className="font-semibold text-electric-600 hover:underline">
-                  Edit / Upload Photos
-                </button>
+                <div className="flex items-center gap-3">
+                  {getGoogleMapsDirectionsUrl(rec.reports?.latitude, rec.reports?.longitude) && (
+                    <a
+                      href={getGoogleMapsDirectionsUrl(rec.reports.latitude, rec.reports.longitude)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-[#1B5E4A] hover:underline dark:text-[#4A967A]"
+                    >
+                      <Navigation className="h-3.5 w-3.5" />
+                      Directions
+                    </a>
+                  )}
+                  <button type="button" onClick={() => openEdit(rec)} className="font-semibold text-electric-600 hover:underline">
+                    Edit / Upload Photos
+                  </button>
+                </div>
               </div>
             </div>
           ))}

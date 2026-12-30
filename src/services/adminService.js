@@ -145,7 +145,7 @@ export async function getAllRepairRecordsAdmin() {
   if (isSupabaseConfigured) {
     const { data, error } = await supabase
       .from('repair_records')
-      .select('*, reports:report_id(id, report_code, title, severity, report_status, image_url, address, city)')
+      .select('*, reports:report_id(id, report_code, title, severity, report_status, image_url, address, city, latitude, longitude)')
       .order('created_at', { ascending: false });
     if (error) throw new Error(error.message);
     return data || [];

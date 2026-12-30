@@ -96,3 +96,20 @@ export async function searchLocation(query) {
     return [];
   }
 }
+
+export function getGoogleMapsUrl(lat, lng) {
+  if (!isValidLatitude(lat) || !isValidLongitude(lng)) return '';
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lng}`)}`;
+}
+
+export function getGoogleMapsDirectionsUrl(lat, lng) {
+  if (!isValidLatitude(lat) || !isValidLongitude(lng)) return '';
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${lat},${lng}`)}`;
+}
+
+export function getOpenStreetMapUrl(lat, lng) {
+  if (!isValidLatitude(lat) || !isValidLongitude(lng)) return '';
+  return `https://www.openstreetmap.org/?mlat=${encodeURIComponent(lat)}&mlon=${encodeURIComponent(
+    lng
+  )}#map=17/${encodeURIComponent(lat)}/${encodeURIComponent(lng)}`;
+}

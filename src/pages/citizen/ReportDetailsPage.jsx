@@ -9,6 +9,8 @@ import {
   Wrench,
   Star,
   MessageSquare,
+  Navigation,
+  ExternalLink,
 } from 'lucide-react';
 import { getReportById, submitRepairFeedback } from '../../services/reportService';
 import { useAuth } from '../../contexts/AuthContext';
@@ -16,7 +18,11 @@ import { useToast } from '../../contexts/ToastContext';
 import { PageLoader } from '../../components/common/LoadingSkeleton';
 import { SeverityBadge, StatusBadge } from '../../components/common/Badges';
 import { TRACKING_STEPS } from '../../config/constants';
-import { formatCoords } from '../../utils/geo';
+import {
+  formatCoords,
+  getGoogleMapsDirectionsUrl,
+  getGoogleMapsUrl,
+} from '../../utils/geo';
 import { formatDate } from '../../utils/sanitize';
 
 const LazyLocationPickerMap = lazy(() =>
@@ -219,6 +225,28 @@ export function ReportDetailsPage() {
             {report.address || 'No street address entered'}
             {report.landmark ? ` • Landmark: ${report.landmark}` : ''}
           </p>
+          {getGoogleMapsDirectionsUrl(report.latitude, report.longitude) && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              <a
+                href={getGoogleMapsDirectionsUrl(report.latitude, report.longitude)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary py-1.5 text-xs"
+              >
+                <Navigation className="h-3.5 w-3.5" />
+                Get Directions
+              </a>
+              <a
+                href={getGoogleMapsUrl(report.latitude, report.longitude)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary py-1.5 text-xs"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                Open in Google Maps
+              </a>
+            </div>
+          )}
         </div>
       </div>
 

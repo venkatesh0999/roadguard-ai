@@ -8,9 +8,11 @@ import {
   AlertOctagon,
   ArrowRight,
   Download,
+  Navigation,
 } from 'lucide-react';
 import { getAllReportsAdmin } from '../../services/adminService';
 import { exportReportsToCsv } from '../../utils/exportCsv';
+import { getGoogleMapsDirectionsUrl } from '../../utils/geo';
 import { CardSkeleton } from '../../components/common/LoadingSkeleton';
 import { SeverityBadge, StatusBadge } from '../../components/common/Badges';
 import { useToast } from '../../contexts/ToastContext';
@@ -121,6 +123,7 @@ export function AdminDashboard() {
                   <th className="px-5 py-3">Severity</th>
                   <th className="px-5 py-3">Status</th>
                   <th className="px-5 py-3">Submitted</th>
+                  <th className="px-5 py-3 text-right">Route</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-navy-800">
@@ -138,6 +141,19 @@ export function AdminDashboard() {
                     <td className="px-5 py-3"><SeverityBadge severity={r.severity} /></td>
                     <td className="px-5 py-3"><StatusBadge status={r.report_status} /></td>
                     <td className="px-5 py-3 text-xs text-slate-500">{formatDate(r.created_at)}</td>
+                    <td className="px-5 py-3 text-right">
+                      {getGoogleMapsDirectionsUrl(r.latitude, r.longitude) && (
+                        <a
+                          href={getGoogleMapsDirectionsUrl(r.latitude, r.longitude)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-stone-200 px-2.5 py-1 text-xs font-medium text-[#1B5E4A] hover:bg-[#EFF6F3] dark:border-stone-700 dark:text-[#4A967A]"
+                        >
+                          <Navigation className="h-3.5 w-3.5" />
+                          Directions
+                        </a>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

@@ -94,6 +94,9 @@ const AnalyticsPage = lazy(() =>
 const AdminUsersPage = lazy(() =>
   import('./pages/admin/AdminUsersPage').then((m) => ({ default: m.AdminUsersPage }))
 );
+const ReportChatbot = lazy(() =>
+  import('./components/chat/ReportChatbot').then((m) => ({ default: m.ReportChatbot }))
+);
 
 export function App() {
   return (
@@ -161,6 +164,9 @@ export function App() {
                   </Routes>
                 </Suspense>
                 <ToastContainer />
+                <Suspense fallback={null}>
+                  <ReportChatbot />
+                </Suspense>
               </BrowserRouter>
             </NotificationProvider>
           </AuthProvider>

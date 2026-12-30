@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, Download, CheckCircle2, XCircle, X, MapPin } from 'lucide-react';
+import { Search, Download, CheckCircle2, XCircle, X, MapPin, Navigation, ExternalLink } from 'lucide-react';
 import { getAllReportsAdmin, updateReportStatusAdmin } from '../../services/adminService';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
@@ -8,7 +8,12 @@ import { REPORT_STATUSES, SEVERITY_LEVELS } from '../../config/constants';
 import { SeverityBadge, StatusBadge } from '../../components/common/Badges';
 import { TableSkeleton } from '../../components/common/LoadingSkeleton';
 import { exportReportsToCsv } from '../../utils/exportCsv';
-import { formatCoords } from '../../utils/geo';
+import {
+  formatCoords,
+  getGoogleMapsDirectionsUrl,
+  getGoogleMapsUrl,
+  getOpenStreetMapUrl,
+} from '../../utils/geo';
 import { formatDate } from '../../utils/sanitize';
 
 export function AdminReportsPage() {
@@ -197,9 +202,23 @@ export function AdminReportsPage() {
                       <td className="px-5 py-3.5"><StatusBadge status={r.report_status} /></td>
                       <td className="px-5 py-3.5 text-xs text-slate-500 whitespace-nowrap">{formatDate(r.created_at)}</td>
                       <td className="px-5 py-3.5 text-right">
-                        <button type="button" onClick={() => openModal(r)} className="btn-secondary py-1.5 text-xs">
-                          Review
-                        </button>
+                        <div className="inline-flex items-center gap-2">
+                          {getGoogleMapsDirectionsUrl(r.latitude, r.longitude) && (
+                            <a
+                              href={getGoogleMapsDirectionsUrl(r.latitude, r.longitude)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="Navigate to report location in Google Maps"
+                              className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1B5E4A] hover:bg-[#EFF6F3] dark:border-stone-700 dark:bg-[#1F1C19] dark:text-[#4A967A]"
+                            >
+                              <Navigation className="h-3.5 w-3.5" />
+                              Map
+                            </a>
+                          )}
+                          <button type="button" onClick={() => openModal(r)} className="btn-secondary py-1.5 text-xs">
+                            Review
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))
@@ -237,6 +256,39 @@ export function AdminReportsPage() {
                 alt={selected.title}
                 className="max-h-64 w-full rounded-xl bg-slate-950 object-contain"
               />
+            )}
+
+            {/* Direct Navigation Links for Admins & Field Crews */}
+            {getGoogleMapsUrl(selected.latitude, selected.longitude) && (
+              <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#E4E0D8] bg-[#F6F5F1] p-3 dark:border-stone-700 dark:bg-[#161412]">
+                <a
+                  href={getGoogleMapsDirectionsUrl(selected.latitude, selected.longitude)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary py-2 text-xs"
+                >
+                  <Navigation className="h-3.5 w-3.5" />
+                  Get Directions (Google Maps)
+                </a>
+                <a
+                  href={getGoogleMapsUrl(selected.latitude, selected.longitude)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary py-2 text-xs"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  View Pin
+                </a>
+                <a
+                  href={getOpenStreetMapUrl(selected.latitude, selected.longitude)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary py-2 text-xs"
+                >
+                  <MapPin className="h-3.5 w-3.5" />
+                  OpenStreetMap
+                </a>
+              </div>
             )}
 
             {selected.description && (
