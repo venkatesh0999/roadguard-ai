@@ -87,7 +87,7 @@ export function BikeRideMonitorPage() {
     const scale = h / 40; // +/- 20 m/s^2 full vertical range
 
     const dark = document.documentElement.classList.contains('dark');
-    ctx.fillStyle = dark ? '#0B0D11' : '#FFFFFF';
+    ctx.fillStyle = dark ? '#161412' : '#FFFFFF';
     ctx.fillRect(0, 0, w, h);
 
     // Subtle horizontal grid lines
@@ -456,12 +456,12 @@ export function BikeRideMonitorPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-5 dark:border-zinc-800">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E4E0D8] pb-5 dark:border-[#2E2A25]">
         <div>
           <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-500">
             Two-Wheeler Accelerometer Classifier
           </p>
-          <h1 className="mt-1 text-2xl font-bold text-zinc-950 dark:text-white sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold text-[#1C1917] dark:text-white sm:text-3xl">
             Ride Monitor
           </h1>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
@@ -498,7 +498,7 @@ export function BikeRideMonitorPage() {
             <span className="font-medium text-red-600">{modelError}</span>
           ) : modelMeta ? (
             <span className="text-zinc-700 dark:text-zinc-300">
-              <strong className="font-semibold text-zinc-950 dark:text-white">{modelMeta.name}</strong>{' '}
+              <strong className="font-semibold text-[#1C1917] dark:text-white">{modelMeta.name}</strong>{' '}
               v{modelMeta.version} • Val Acc:{' '}
               <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
                 {(modelMeta.finalValAccuracy * 100).toFixed(1)}%
@@ -514,7 +514,7 @@ export function BikeRideMonitorPage() {
           <button
             type="button"
             onClick={() => csvInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 font-medium text-zinc-700 hover:text-zinc-950 dark:text-zinc-300"
+            className="inline-flex items-center gap-1.5 font-medium text-zinc-700 hover:text-[#1C1917] dark:text-zinc-300"
           >
             <Upload className="h-3.5 w-3.5" />
             Analyze CSV
@@ -523,7 +523,7 @@ export function BikeRideMonitorPage() {
           <button
             type="button"
             onClick={exportSessionCsv}
-            className="inline-flex items-center gap-1.5 font-medium text-zinc-700 hover:text-zinc-950 dark:text-zinc-300"
+            className="inline-flex items-center gap-1.5 font-medium text-zinc-700 hover:text-[#1C1917] dark:text-zinc-300"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
@@ -531,7 +531,7 @@ export function BikeRideMonitorPage() {
           <button
             type="button"
             onClick={() => setSoundEnabled((v) => !v)}
-            className="inline-flex items-center gap-1 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400"
+            className="inline-flex items-center gap-1 text-zinc-600 hover:text-[#1C1917] dark:text-zinc-400"
           >
             {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
             {soundEnabled ? 'Alert ON' : 'Muted'}
@@ -555,7 +555,7 @@ export function BikeRideMonitorPage() {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-8">
           <div className="card overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 px-4 py-2.5 dark:border-zinc-800">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E0D8] px-4 py-2.5 dark:border-[#2E2A25]">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                 Vertical Linear Acceleration (a_z, gravity removed)
               </span>
@@ -564,27 +564,27 @@ export function BikeRideMonitorPage() {
               </span>
             </div>
             <div className="p-3">
-              <canvas ref={canvasRef} width={760} height={240} className="h-56 w-full rounded border border-zinc-100 dark:border-zinc-800" />
+              <canvas ref={canvasRef} width={760} height={240} className="h-56 w-full rounded border border-zinc-100 dark:border-[#2E2A25]" />
             </div>
           </div>
 
           {/* Numeric Readout Strip */}
-          <div className="grid grid-cols-2 divide-x divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#14171C] sm:grid-cols-4 sm:divide-y-0">
+          <div className="grid grid-cols-2 divide-x divide-y divide-zinc-200 overflow-hidden rounded-xl border border-[#E4E0D8] bg-white dark:divide-zinc-800 dark:border-[#2E2A25] dark:bg-[#1F1C19] sm:grid-cols-4 sm:divide-y-0">
             <div className="p-4">
               <p className="font-mono text-[10px] uppercase text-zinc-500">Speed</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-zinc-950 tabular-nums dark:text-white">
+              <p className="mt-1 font-mono text-xl font-semibold text-[#1C1917] tabular-nums dark:text-white">
                 {gps.speedKmh !== null ? `${gps.speedKmh}` : '—'} <span className="text-xs font-normal text-zinc-500">km/h</span>
               </p>
             </div>
             <div className="p-4">
               <p className="font-mono text-[10px] uppercase text-zinc-500">Peak Shock</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-zinc-950 tabular-nums dark:text-white">
+              <p className="mt-1 font-mono text-xl font-semibold text-[#1C1917] tabular-nums dark:text-white">
                 {prediction ? prediction.metrics.peakG : '0.00'} <span className="text-xs font-normal text-zinc-500">G</span>
               </p>
             </div>
             <div className="p-4">
               <p className="font-mono text-[10px] uppercase text-zinc-500">Max Jerk</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-zinc-950 tabular-nums dark:text-white">
+              <p className="mt-1 font-mono text-xl font-semibold text-[#1C1917] tabular-nums dark:text-white">
                 {prediction ? prediction.metrics.maxJerk : '0.0'} <span className="text-xs font-normal text-zinc-500">m/s³</span>
               </p>
             </div>
@@ -611,9 +611,9 @@ export function BikeRideMonitorPage() {
               )}
             </div>
 
-            <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-[#0B0D11]">
+            <div className="rounded-lg border border-[#E4E0D8] bg-zinc-50 p-4 dark:border-[#2E2A25] dark:bg-[#161412]">
               <p className="font-mono text-[10px] uppercase text-zinc-500">Predicted Surface</p>
-              <p className="mt-1 font-mono text-lg font-bold capitalize text-zinc-950 dark:text-white">
+              <p className="mt-1 font-mono text-lg font-bold capitalize text-[#1C1917] dark:text-white">
                 {prediction ? prediction.topLabel.replace('_', ' ') : 'Awaiting motion'}
               </p>
               {prediction && (
@@ -653,7 +653,7 @@ export function BikeRideMonitorPage() {
               ))}
             </div>
 
-            <div className="space-y-3 border-t border-zinc-200 pt-3 text-xs dark:border-zinc-800">
+            <div className="space-y-3 border-t border-[#E4E0D8] pt-3 text-xs dark:border-[#2E2A25]">
               <label className="flex items-center justify-between gap-2 text-zinc-600 dark:text-zinc-400">
                 <span>Pothole threshold: <strong className="font-mono">{Math.round(threshold * 100)}%</strong></span>
                 <input
@@ -685,8 +685,8 @@ export function BikeRideMonitorPage() {
 
       {/* Detected Pothole Events Log */}
       <div className="card overflow-hidden">
-        <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
-          <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
+        <div className="flex items-center justify-between border-b border-[#E4E0D8] px-5 py-3.5 dark:border-[#2E2A25]">
+          <h2 className="text-sm font-semibold text-[#1C1917] dark:text-white">
             Detected Pothole Events ({events.length})
           </h2>
           {events.length > 0 && (
@@ -709,7 +709,7 @@ export function BikeRideMonitorPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-zinc-200 bg-zinc-50 font-mono uppercase text-zinc-500 dark:border-zinc-800 dark:bg-[#0B0D11]">
+              <thead className="border-b border-[#E4E0D8] bg-zinc-50 font-mono uppercase text-zinc-500 dark:border-[#2E2A25] dark:bg-[#161412]">
                 <tr>
                   <th className="px-4 py-2.5">Source</th>
                   <th className="px-4 py-2.5">Severity</th>
@@ -721,7 +721,7 @@ export function BikeRideMonitorPage() {
               </thead>
               <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
                 {events.map((ev) => (
-                  <tr key={ev.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50">
+                  <tr key={ev.id} className="hover:bg-zinc-50 dark:hover:bg-[#1C1917]/50">
                     <td className="px-4 py-3 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
                       {ev.source}
                     </td>

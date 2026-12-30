@@ -31,64 +31,64 @@ export const TRACKING_STEPS = [
 
 export const SEVERITY_META = {
   Low: {
-    color: '#3b82f6',
-    bg: 'bg-blue-50 dark:bg-blue-500/10',
-    text: 'text-blue-700 dark:text-blue-300',
-    border: 'border-blue-200 dark:border-blue-500/30',
-    dot: 'bg-blue-500',
+    color: '#2563eb',
+    bg: 'bg-sky-50 dark:bg-sky-500/10',
+    text: 'text-sky-800 dark:text-sky-300',
+    border: 'border-sky-200 dark:border-sky-500/30',
+    dot: 'bg-sky-600',
   },
   Medium: {
-    color: '#f97316',
-    bg: 'bg-orange-50 dark:bg-orange-500/10',
-    text: 'text-orange-700 dark:text-orange-300',
-    border: 'border-orange-200 dark:border-orange-500/30',
-    dot: 'bg-orange-500',
-  },
-  High: {
-    color: '#ea580c',
+    color: '#b45309',
     bg: 'bg-amber-50 dark:bg-amber-500/10',
     text: 'text-amber-800 dark:text-amber-300',
-    border: 'border-amber-300 dark:border-amber-500/30',
+    border: 'border-amber-200 dark:border-amber-500/30',
     dot: 'bg-amber-600',
   },
+  High: {
+    color: '#c2410c',
+    bg: 'bg-orange-50 dark:bg-orange-500/10',
+    text: 'text-orange-800 dark:text-orange-300',
+    border: 'border-orange-200 dark:border-orange-500/30',
+    dot: 'bg-orange-600',
+  },
   Critical: {
-    color: '#ef4444',
+    color: '#b91c1c',
     bg: 'bg-red-50 dark:bg-red-500/10',
-    text: 'text-red-700 dark:text-red-300',
+    text: 'text-red-800 dark:text-red-300',
     border: 'border-red-200 dark:border-red-500/30',
-    dot: 'bg-red-500',
+    dot: 'bg-red-600',
   },
 };
 
 export const STATUS_META = {
   Submitted: {
-    bg: 'bg-slate-100 dark:bg-slate-700/40',
-    text: 'text-slate-700 dark:text-slate-200',
-    border: 'border-slate-200 dark:border-slate-600',
+    bg: 'bg-stone-100 dark:bg-stone-700/40',
+    text: 'text-stone-700 dark:text-stone-200',
+    border: 'border-stone-200 dark:border-stone-600',
   },
   'Under Review': {
-    bg: 'bg-blue-50 dark:bg-blue-500/15',
-    text: 'text-blue-700 dark:text-blue-300',
-    border: 'border-blue-200 dark:border-blue-500/30',
+    bg: 'bg-sky-50 dark:bg-sky-500/15',
+    text: 'text-sky-800 dark:text-sky-300',
+    border: 'border-sky-200 dark:border-sky-500/30',
   },
   Verified: {
-    bg: 'bg-indigo-50 dark:bg-indigo-500/15',
-    text: 'text-indigo-700 dark:text-indigo-300',
-    border: 'border-indigo-200 dark:border-indigo-500/30',
+    bg: 'bg-teal-50 dark:bg-teal-500/15',
+    text: 'text-teal-800 dark:text-teal-300',
+    border: 'border-teal-200 dark:border-teal-500/30',
   },
   'Repair in Progress': {
-    bg: 'bg-orange-50 dark:bg-orange-500/15',
-    text: 'text-orange-700 dark:text-orange-300',
-    border: 'border-orange-200 dark:border-orange-500/30',
+    bg: 'bg-amber-50 dark:bg-amber-500/15',
+    text: 'text-amber-800 dark:text-amber-300',
+    border: 'border-amber-200 dark:border-amber-500/30',
   },
   Resolved: {
     bg: 'bg-emerald-50 dark:bg-emerald-500/15',
-    text: 'text-emerald-700 dark:text-emerald-300',
+    text: 'text-emerald-800 dark:text-emerald-300',
     border: 'border-emerald-200 dark:border-emerald-500/30',
   },
   Rejected: {
     bg: 'bg-red-50 dark:bg-red-500/15',
-    text: 'text-red-700 dark:text-red-300',
+    text: 'text-red-800 dark:text-red-300',
     border: 'border-red-200 dark:border-red-500/30',
   },
 };
@@ -108,7 +108,12 @@ export const ENV = {
     .map((s) => s.trim())
     .filter(Boolean),
   tfjsModelType: import.meta.env.VITE_TFJS_MODEL_TYPE || 'graph',
-  appUrl: import.meta.env.VITE_APP_URL || (typeof window !== 'undefined' ? window.location.origin : ''),
+  // Always prefer the live browser origin so password reset & email verification
+  // never accidentally redirect to localhost:3000 when hosted on Vercel.
+  appUrl:
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : import.meta.env.VITE_APP_URL || '',
 };
 
 export const FREE_TIER_LIMITS = [

@@ -1,30 +1,14 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  FileText,
-  Clock,
-  CheckCircle2,
-  Wrench,
-  PlusCircle,
-  ScanSearch,
-  ArrowRight,
-  MapPin,
-} from 'lucide-react';
-import {
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-  Tooltip,
-  Legend,
-} from 'recharts';
+import { PlusCircle, ArrowRight, MapPin, Activity } from 'lucide-react';
+import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip, Legend } from 'recharts';
 import { useAuth } from '../../contexts/AuthContext';
 import { getPublicReports, getUserReports } from '../../services/reportService';
 import { CardSkeleton } from '../../components/common/LoadingSkeleton';
 import { SeverityBadge, StatusBadge } from '../../components/common/Badges';
 import { EmptyState } from '../../components/common/EmptyState';
 import { SEVERITY_LEVELS, SEVERITY_META } from '../../config/constants';
-import { formatDate, timeAgo } from '../../utils/sanitize';
+import { timeAgo } from '../../utils/sanitize';
 
 const LazyPotholeMap = lazy(() =>
   import('../../components/map/PotholeMap').then((m) => ({ default: m.PotholeMap }))
@@ -47,13 +31,15 @@ export function UserDashboard() {
       .finally(() => setLoading(false));
   }, [user?.id]);
 
-  const stats = useMemo(() => {
-    const total = reports.length;
-    const pending = reports.filter((r) => ['Submitted', 'Under Review'].includes(r.report_status)).length;
-    const verified = reports.filter((r) => ['Verified', 'Repair in Progress'].includes(r.report_status)).length;
-    const repaired = reports.filter((r) => r.report_status === 'Resolved').length;
-    return { total, pending, verified, repaired };
-  }, [reports]);
+  const stats = useMemo(
+    () => ({
+      total: reports.length,
+      pending: reports.filter((r) => ['Submitted', 'Under Review'].includes(r.report_status)).length,
+      active: reports.filter((r) => ['Verified', 'Repair in Progress'].includes(r.report_status)).length,
+      resolved: reports.filter((r) => r.report_status === 'Resolved').length,
+    }),
+    [reports]
+  );
 
   const severityData = useMemo(
     () =>
@@ -65,106 +51,104 @@ export function UserDashboard() {
     [reports]
   );
 
-  const recentReports = reports.slice(0, 5);
+  const recentReports = reports.slice(0, 6);
 
   return (
     <div className="space-y-6">
-      {/* Clean Editorial Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-5 dark:border-zinc-800">
+      {/* Neat Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 pb-5 dark:border-stone-800">
         <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-            Citizen Dashboard
-          </p>
-          <h1 className="mt-1 text-2xl font-bold text-zinc-950 dark:text-white sm:text-3xl">
-            Welcome, {profile?.full_name?.split(' ')[0] || 'Citizen'}
+          <p className="text-xs font-medium text-stone-500 dark:text-stone-400">Overview</p>
+          <h1 className="mt-0.5 text-2xl font-bold text-stone-900 dark:text-stone-100">
+            Welcome back, {profile?.full_name?.split(' ')[0] || 'Citizen'}
           </h1>
-          <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-            Track submitted complaints, run ride-mode sensor detection, and monitor repairs.
-          </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link to="/bike-mode" className="btn-secondary text-xs">
+          <Link to="/bike-mode" className="btn-secondary py-2 text-xs">
+            <Activity className="h-3.5 w-3.5 text-[#B45309]" />
             Ride Monitor
           </Link>
-          <Link to="/report" className="btn-primary text-xs">
+          <Link to="/report" className="btn-primary py-2 text-xs">
             <PlusCircle className="h-3.5 w-3.5" />
-            Report Pothole
+            Report Road Damage
           </Link>
         </div>
       </div>
 
-      {/* Stats Cards */}
+      {/* Clean Unified KPI Strip */}
       {loading ? (
         <CardSkeleton count={4} />
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 divide-x divide-y divide-stone-200 overflow-hidden rounded-xl border border-stone-200 bg-white dark:divide-stone-800 dark:border-stone-800 dark:bg-[#1F1C19] lg:grid-cols-4 lg:divide-y-0">
           {[
-            { label: 'Total Reports', value: stats.total, icon: FileText, color: 'text-electric-600 bg-electric-50 dark:bg-electric-500/15 dark:text-electric-400' },
-            { label: 'Pending Review', value: stats.pending, icon: Clock, color: 'text-orange-600 bg-orange-50 dark:bg-orange-500/15 dark:text-orange-400' },
-            { label: 'Verified Active', value: stats.verified, icon: CheckCircle2, color: 'text-indigo-600 bg-indigo-50 dark:bg-indigo-500/15 dark:text-indigo-400' },
-            { label: 'Repaired Roads', value: stats.repaired, icon: Wrench, color: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-500/15 dark:text-emerald-400' },
-          ].map(({ label, value, icon: Icon, color }) => (
-            <div key={label} className="card p-5">
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-slate-600 dark:text-slate-400">{label}</p>
-                <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${color}`}>
-                  <Icon className="h-4.5 w-4.5" />
-                </span>
-              </div>
-              <p className="mt-3 font-display text-3xl font-extrabold text-slate-900 dark:text-white">
-                {value}
+            { label: 'Total Reports', value: stats.total, hint: 'Submitted by you' },
+            { label: 'Awaiting Review', value: stats.pending, hint: 'Submitted or reviewing' },
+            { label: 'In Progress', value: stats.active, hint: 'Verified or repairing' },
+            { label: 'Resolved', value: stats.resolved, hint: 'Completed repairs', accent: true },
+          ].map((item) => (
+            <div key={item.label} className="p-5">
+              <p className="text-xs font-medium text-stone-500 dark:text-stone-400">{item.label}</p>
+              <p
+                className={`mt-2 text-3xl font-bold tabular-nums ${
+                  item.accent ? 'text-[#1B5E4A] dark:text-[#4A967A]' : 'text-stone-900 dark:text-stone-100'
+                }`}
+              >
+                {item.value}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">From your submitted records</p>
+              <p className="mt-1 text-[11px] text-stone-400">{item.hint}</p>
             </div>
           ))}
         </div>
       )}
 
-      {/* Middle Grid: Recent Reports + Severity Chart */}
+      {/* Main Content: Recent Reports + Severity Chart */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="card overflow-hidden lg:col-span-2">
-          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-navy-800">
-            <h2 className="font-bold text-slate-900 dark:text-white">Recent Reports</h2>
-            <Link to="/my-reports" className="inline-flex items-center gap-1 text-xs font-semibold text-electric-600 hover:underline dark:text-electric-400">
+          <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4 dark:border-stone-800">
+            <h2 className="text-sm font-semibold text-stone-900 dark:text-stone-100">Recent Reports</h2>
+            <Link
+              to="/my-reports"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1B5E4A] hover:underline dark:text-[#4A967A]"
+            >
               View all <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           {recentReports.length === 0 ? (
-            <div className="p-6">
+            <div className="p-8">
               <EmptyState
                 icon={MapPin}
                 title="No reports yet"
-                description="Submit your first road damage report with a photo and GPS coordinates to start tracking repairs."
+                description="Upload a road photo and the built-in detector will highlight damage and auto-fill the details for you."
                 action={
-                  <Link to="/report" className="btn-primary">
-                    <PlusCircle className="h-4 w-4" />
-                    Report a Pothole
+                  <Link to="/report" className="btn-primary text-xs">
+                    <PlusCircle className="h-3.5 w-3.5" />
+                    Submit First Report
                   </Link>
                 }
               />
             </div>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-navy-800">
+            <div className="divide-y divide-stone-100 dark:divide-stone-800">
               {recentReports.map((r) => (
                 <Link
                   key={r.id}
                   to={`/reports/${r.id}`}
-                  className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-slate-50 dark:hover:bg-navy-800/50"
+                  className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-stone-50 dark:hover:bg-stone-800/40"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     {r.image_url ? (
-                      <img src={r.image_url} alt={r.title} className="h-11 w-11 shrink-0 rounded-lg object-cover" />
+                      <img src={r.image_url} alt={r.title} className="h-10 w-10 shrink-0 rounded-lg object-cover" />
                     ) : (
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-400 dark:bg-navy-800">
-                        <MapPin className="h-5 w-5" />
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-400 dark:bg-stone-800">
+                        <MapPin className="h-4 w-4" />
                       </div>
                     )}
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                      <p className="truncate text-sm font-medium text-stone-900 dark:text-stone-100">
                         {r.title}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        <span className="font-mono">{r.report_code}</span> • {timeAgo(r.created_at)}
+                      <p className="font-mono text-[11px] text-stone-500">
+                        {r.report_code} • {timeAgo(r.created_at)}
                       </p>
                     </div>
                   </div>
@@ -178,16 +162,15 @@ export function UserDashboard() {
           )}
         </div>
 
-        {/* Severity Distribution Chart */}
-        <div className="card p-5">
-          <h2 className="font-bold text-slate-900 dark:text-white">Severity Distribution</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Breakdown of your submitted reports</p>
+        <div className="card flex flex-col p-5">
+          <h2 className="text-sm font-semibold text-stone-900 dark:text-stone-100">Severity Breakdown</h2>
+          <p className="text-xs text-stone-500">Across your reported issues</p>
           {severityData.length === 0 ? (
-            <div className="flex h-56 items-center justify-center text-center text-xs text-slate-400">
-              Submit reports to visualize severity breakdown.
+            <div className="flex flex-1 items-center justify-center py-14 text-center text-xs text-stone-400">
+              No severity data yet.
             </div>
           ) : (
-            <div className="mt-2 h-60 w-full">
+            <div className="mt-3 h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
@@ -197,15 +180,15 @@ export function UserDashboard() {
                     cx="50%"
                     cy="50%"
                     innerRadius={48}
-                    outerRadius={78}
-                    paddingAngle={4}
+                    outerRadius={76}
+                    paddingAngle={3}
                   >
                     {severityData.map((entry) => (
                       <Cell key={entry.name} fill={entry.color} />
                     ))}
                   </Pie>
                   <Tooltip />
-                  <Legend />
+                  <Legend wrapperStyle={{ fontSize: '12px' }} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -213,46 +196,22 @@ export function UserDashboard() {
         </div>
       </div>
 
-      {/* Activity + Map Preview */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="card p-5">
-          <h2 className="font-bold text-slate-900 dark:text-white">Recent Activity</h2>
-          <ul className="mt-4 space-y-3">
-            {recentReports.length === 0 ? (
-              <li className="text-xs text-slate-500 dark:text-slate-400">
-                Your recent submission and repair milestones will appear here.
-              </li>
-            ) : (
-              recentReports.map((r) => (
-                <li key={r.id} className="flex items-start gap-2.5 text-xs">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-electric-500" />
-                  <div>
-                    <p className="font-medium text-slate-800 dark:text-slate-200">
-                      {r.report_code}: <span className="font-semibold">{r.report_status}</span>
-                    </p>
-                    <p className="text-slate-500 dark:text-slate-400">
-                      Updated {formatDate(r.updated_at || r.created_at, true)}
-                    </p>
-                  </div>
-                </li>
-              ))
-            )}
-          </ul>
-        </div>
-
-        <div className="card p-5 lg:col-span-2">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-bold text-slate-900 dark:text-white">Community Map Preview</h2>
-            <Link to="/map" className="text-xs font-semibold text-electric-600 hover:underline dark:text-electric-400">
-              Full Map →
-            </Link>
+      {/* Neat Full-Width Map Preview */}
+      <div className="card p-5">
+        <div className="mb-3 flex items-center justify-between">
+          <div>
+            <h2 className="text-sm font-semibold text-stone-900 dark:text-stone-100">Community Map</h2>
+            <p className="text-xs text-stone-500">Publicly reported road hazards</p>
           </div>
-          <Suspense
-            fallback={<div className="flex h-60 items-center justify-center text-xs text-slate-500">Loading map...</div>}
-          >
-            <LazyPotholeMap reports={publicReports} height="250px" interactive={false} />
-          </Suspense>
+          <Link to="/map" className="text-xs font-semibold text-[#1B5E4A] hover:underline dark:text-[#4A967A]">
+            Open full map →
+          </Link>
         </div>
+        <Suspense
+          fallback={<div className="flex h-64 items-center justify-center text-xs text-stone-400">Loading map...</div>}
+        >
+          <LazyPotholeMap reports={publicReports} height="280px" interactive={false} />
+        </Suspense>
       </div>
     </div>
   );

@@ -7,7 +7,8 @@ export function ThemeProvider({ children }) {
     try {
       const saved = localStorage.getItem('rg_theme');
       if (saved === 'dark' || saved === 'light') return saved;
-      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      // Default to calm warm light mode for human-friendly readability
+      return 'light';
     } catch {
       return 'light';
     }

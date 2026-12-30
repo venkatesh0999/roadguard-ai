@@ -53,20 +53,20 @@ export function AdminLayout() {
   };
 
   const renderSidebar = () => (
-    <div className="flex h-full flex-col border-r border-zinc-800 bg-[#0B0D11] text-zinc-200">
-      <div className="flex h-14 items-center justify-between border-b border-zinc-800 px-4">
-        <Logo to="/admin" size="sm" inverted />
+    <div className="flex h-full flex-col border-r border-stone-200 bg-white text-stone-800 dark:border-stone-800 dark:bg-[#1F1C19] dark:text-stone-200">
+      <div className="flex h-14 items-center justify-between border-b border-stone-200 px-4 dark:border-stone-800">
+        <Logo to="/admin" size="sm" />
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
-          className="rounded-md p-1 text-zinc-400 hover:text-white lg:hidden"
+          className="rounded-md p-1 text-stone-500 hover:text-stone-900 lg:hidden dark:text-stone-400 dark:hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
       <div className="px-4 pt-4">
-        <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-500">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#1B5E4A] dark:text-[#4A967A]">
           Operations Console
         </p>
       </div>
@@ -79,10 +79,10 @@ export function AdminLayout() {
             end={end}
             onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
-              `flex items-center gap-2.5 rounded-md px-3 py-2 text-[13px] font-medium transition-colors ${
+              `flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
                 isActive && !to.includes('?')
-                  ? 'bg-zinc-800 text-white'
-                  : 'text-zinc-400 hover:bg-zinc-900 hover:text-white'
+                  ? 'bg-[#1B5E4A] text-white'
+                  : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-white'
               }`
             }
           >
@@ -92,10 +92,10 @@ export function AdminLayout() {
         ))}
       </nav>
 
-      <div className="space-y-0.5 border-t border-zinc-800 p-2.5">
+      <div className="space-y-0.5 border-t border-stone-200 p-2.5 dark:border-stone-800">
         <Link
           to="/dashboard"
-          className="flex items-center gap-2.5 rounded-md px-3 py-1.5 text-[13px] font-medium text-zinc-400 hover:bg-zinc-900 hover:text-white"
+          className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Citizen View</span>
@@ -103,7 +103,7 @@ export function AdminLayout() {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-2.5 rounded-md px-3 py-1.5 text-[13px] font-medium text-red-400 hover:bg-red-500/10"
+          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#B91C1C] hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
         >
           <LogOut className="h-4 w-4" />
           <span>Sign out</span>
@@ -113,7 +113,7 @@ export function AdminLayout() {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F8F9FA] dark:bg-[#0B0D11]">
+    <div className="flex min-h-screen bg-[#F6F5F1] dark:bg-[#161412]">
       <aside className="hidden w-60 shrink-0 lg:block">
         <div className="sticky top-0 h-screen">{renderSidebar()}</div>
       </aside>
@@ -129,12 +129,12 @@ export function AdminLayout() {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-zinc-200 bg-white/95 px-4 backdrop-blur-sm dark:border-zinc-800 dark:bg-[#14171C]/95 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E4E0D8] bg-white/95 px-4 backdrop-blur-sm dark:border-[#2E2A25] dark:bg-[#1F1C19]/95 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 text-zinc-600 lg:hidden dark:border-zinc-700 dark:text-zinc-300"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E4E0D8] text-zinc-600 lg:hidden dark:border-zinc-700 dark:text-zinc-300"
             >
               <Menu className="h-4 w-4" />
             </button>
@@ -146,7 +146,7 @@ export function AdminLayout() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle color theme"
-            className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-[#14171C] dark:text-zinc-300"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E4E0D8] bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-[#1F1C19] dark:text-zinc-300"
           >
             {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>

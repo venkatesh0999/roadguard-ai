@@ -4,11 +4,11 @@ import { Link } from 'react-router-dom';
 export function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-12 px-4 py-14 sm:px-6 lg:px-8">
-      <div className="space-y-3 border-b border-zinc-200 pb-8 dark:border-zinc-800">
+      <div className="space-y-3 border-b border-[#E4E0D8] pb-8 dark:border-[#2E2A25]">
         <p className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-500">
           About RoadGuard
         </p>
-        <h1 className="text-3xl font-bold text-zinc-950 dark:text-white sm:text-4xl">
+        <h1 className="text-3xl font-bold text-[#1C1917] dark:text-white sm:text-4xl">
           Practical road safety monitoring for cities and commuters.
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -43,7 +43,7 @@ export function AboutPage() {
         ].map(({ icon: Icon, title, desc }) => (
           <div key={title} className="card p-6">
             <Icon className="h-5 w-5 text-amber-600 dark:text-amber-500" />
-            <h2 className="mt-3 text-base font-semibold text-zinc-950 dark:text-white">{title}</h2>
+            <h2 className="mt-3 text-base font-semibold text-[#1C1917] dark:text-white">{title}</h2>
             <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{desc}</p>
           </div>
         ))}
@@ -51,7 +51,7 @@ export function AboutPage() {
 
       <div className="card flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
-          <h2 className="text-base font-semibold text-zinc-950 dark:text-white">
+          <h2 className="text-base font-semibold text-[#1C1917] dark:text-white">
             Ready to report or monitor road conditions?
           </h2>
           <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">

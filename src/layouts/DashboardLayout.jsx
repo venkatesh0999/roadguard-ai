@@ -59,7 +59,7 @@ export function DashboardLayout() {
 
   const renderSidebar = () => (
     <div className="flex h-full flex-col">
-      <div className="flex h-14 items-center justify-between border-b border-zinc-200 px-4 dark:border-zinc-800">
+      <div className="flex h-14 items-center justify-between border-b border-[#E4E0D8] px-4 dark:border-[#2E2A25]">
         <Logo to="/" size="sm" />
         <button
           type="button"
@@ -79,10 +79,10 @@ export function DashboardLayout() {
             end={end}
             onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
-              `flex items-center justify-between rounded-md px-3 py-2 text-[13px] font-medium transition-colors ${
+              `flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
                 isActive
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950'
-                  : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white'
+                  ? 'bg-[#1B5E4A] text-white'
+                  : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-white'
               }`
             }
           >
@@ -102,7 +102,7 @@ export function DashboardLayout() {
           <Link
             to="/admin"
             onClick={() => setSidebarOpen(false)}
-            className="mt-3 flex items-center gap-2.5 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-[13px] font-medium text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800/50 dark:text-white"
+            className="mt-3 flex items-center gap-2.5 rounded-md border border-[#E4E0D8] bg-zinc-50 px-3 py-2 text-[13px] font-medium text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800/50 dark:text-white"
           >
             <ShieldCheck className="h-4 w-4" />
             <span>Admin Console</span>
@@ -110,9 +110,9 @@ export function DashboardLayout() {
         )}
       </nav>
 
-      <div className="border-t border-zinc-200 p-2.5 dark:border-zinc-800">
+      <div className="border-t border-[#E4E0D8] p-2.5 dark:border-[#2E2A25]">
         <div className="mb-1.5 flex items-center gap-2.5 rounded-md px-2.5 py-2">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-zinc-900 text-xs font-semibold text-white dark:bg-zinc-200 dark:text-zinc-900">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#1C1917] text-xs font-semibold text-white dark:bg-zinc-200 dark:text-zinc-900">
             {(profile?.full_name || user?.email || 'U').charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
@@ -137,8 +137,8 @@ export function DashboardLayout() {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F8F9FA] dark:bg-[#0B0D11]">
-      <aside className="hidden w-60 shrink-0 border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#14171C] lg:block">
+    <div className="flex min-h-screen bg-[#F6F5F1] dark:bg-[#161412]">
+      <aside className="hidden w-60 shrink-0 border-r border-[#E4E0D8] bg-white dark:border-[#2E2A25] dark:bg-[#1F1C19] lg:block">
         <div className="sticky top-0 h-screen">{renderSidebar()}</div>
       </aside>
 
@@ -148,20 +148,20 @@ export function DashboardLayout() {
             className="absolute inset-0 bg-black/50"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative h-full w-64 max-w-[85vw] bg-white shadow-xl dark:bg-[#14171C]">
+          <aside className="relative h-full w-64 max-w-[85vw] bg-white shadow-xl dark:bg-[#1F1C19]">
             {renderSidebar()}
           </aside>
         </div>
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-zinc-200 bg-white/95 px-4 backdrop-blur-sm dark:border-zinc-800 dark:bg-[#14171C]/95 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E4E0D8] bg-white/95 px-4 backdrop-blur-sm dark:border-[#2E2A25] dark:bg-[#1F1C19]/95 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open sidebar"
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 text-zinc-600 lg:hidden dark:border-zinc-700 dark:text-zinc-300"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E4E0D8] text-zinc-600 lg:hidden dark:border-zinc-700 dark:text-zinc-300"
             >
               <Menu className="h-4 w-4" />
             </button>
@@ -180,7 +180,7 @@ export function DashboardLayout() {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle color theme"
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-[#14171C] dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E4E0D8] bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-[#1F1C19] dark:text-zinc-300 dark:hover:bg-zinc-800"
             >
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>

@@ -7,6 +7,9 @@ export default defineConfig({
     port: 5173,
     open: false,
   },
+  optimizeDeps: {
+    exclude: ['onnxruntime-web'],
+  },
   build: {
     outDir: 'dist',
     sourcemap: false,

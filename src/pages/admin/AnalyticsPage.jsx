@@ -181,8 +181,8 @@ export function AnalyticsPage() {
                 <YAxis fontSize={12} />
                 <Tooltip />
                 <Legend />
-                <Line type="monotone" dataKey="reports" name="Reported" stroke="#2b82ff" strokeWidth={2.5} />
-                <Line type="monotone" dataKey="resolved" name="Resolved" stroke="#10b981" strokeWidth={2.5} />
+                <Line type="monotone" dataKey="reports" name="Reported" stroke="#b45309" strokeWidth={2.5} />
+                <Line type="monotone" dataKey="resolved" name="Resolved" stroke="#1b5e4a" strokeWidth={2.5} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -244,7 +244,7 @@ export function AnalyticsPage() {
                   <XAxis type="number" fontSize={12} allowDecimals={false} />
                   <YAxis dataKey="name" type="category" width={115} fontSize={11} />
                   <Tooltip />
-                  <Bar dataKey="count" fill="#2b82ff" radius={[0, 8, 8, 0]} />
+                  <Bar dataKey="count" fill="#1b5e4a" radius={[0, 8, 8, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -262,7 +262,7 @@ export function AnalyticsPage() {
                 <XAxis dataKey="city" fontSize={12} />
                 <YAxis fontSize={12} allowDecimals={false} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#0f4ce1" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="count" fill="#c2410c" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

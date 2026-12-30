@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams, Link } from 'react-router-dom';
-import { Crosshair, Send, AlertTriangle, CheckCircle2, MapPin, ScanSearch } from 'lucide-react';
+import { Crosshair, Send, AlertTriangle, CheckCircle2, MapPin, Loader2 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNotifications } from '../../contexts/NotificationContext';
 import { useToast } from '../../contexts/ToastContext';
 import { ImageUploader } from '../../components/ai/ImageUploader';
+import { detectPotholes } from '../../services/potholeDetection';
 import { createReport, findNearbyDuplicateReports } from '../../services/reportService';
 import { DAMAGE_CATEGORIES, SEVERITY_LEVELS } from '../../config/constants';
 import { formatDistance, isValidLatitude, isValidLongitude, reverseGeocode } from '../../utils/geo';
@@ -38,7 +39,9 @@ export function ReportPotholePage() {
   const [landmark, setLandmark] = useState('');
   const [city, setCity] = useState('');
   const [detectionStatus, setDetectionStatus] = useState(carried.detectionStatus || 'Manual');
-  const [detectionMetadata] = useState(carried.detectionMetadata || null);
+  const [detectionMetadata, setDetectionMetadata] = useState(carried.detectionMetadata || null);
+  const [autoScanning, setAutoScanning] = useState(false);
+  const [autoFillBanner, setAutoFillBanner] = useState('');
 
   const [locating, setLocating] = useState(false);
   const [geocoding, setGeocoding] = useState(false);
@@ -63,9 +66,51 @@ export function ReportPotholePage() {
 
   const handleImageSelect = (file) => {
     if (previewUrl && previewUrl.startsWith('blob:')) URL.revokeObjectURL(previewUrl);
+    const nextUrl = URL.createObjectURL(file);
     setImageFile(file);
-    setPreviewUrl(URL.createObjectURL(file));
-    if (carried.imageFile !== file) setDetectionStatus('Manual');
+    setPreviewUrl(nextUrl);
+    setAutoFillBanner('');
+    setDetectionStatus('Manual');
+    setDetectionMetadata(null);
+
+    // Automatically run built-in YOLO26n ONNX pothole detector and auto-fill form fields!
+    setAutoScanning(true);
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = async () => {
+      try {
+        const res = await detectPotholes(img, { confidenceThreshold: 0.25 });
+        if (res.detections?.length > 0 && res.autoFill?.hasDetections) {
+          setCategory(res.autoFill.suggestedCategory);
+          setSeverity(res.autoFill.suggestedSeverity);
+          setTitle((prev) => prev.trim() || res.autoFill.suggestedTitle);
+          setDescription((prev) => prev.trim() || res.autoFill.suggestedDescription);
+          setDetectionStatus('AI Confirmed');
+          setDetectionMetadata({
+            modelSource: res.modelName,
+            confirmedBoxes: res.detections,
+            totalDetected: res.detections.length,
+            analyzedAt: new Date().toISOString(),
+          });
+          setAutoFillBanner(
+            `Detected ${res.detections.length} pothole${
+              res.detections.length > 1 ? 's' : ''
+            } (${Math.round(res.autoFill.maxConfidence * 100)}% max confidence). Category, severity, title, and description were auto-filled — please review.`
+          );
+          toast.success('Photo analyzed — report fields auto-filled!');
+        } else {
+          setAutoFillBanner(
+            'Photo scanned — no high-confidence pothole found. Please fill in the damage details manually.'
+          );
+        }
+      } catch {
+        setAutoFillBanner('');
+      } finally {
+        setAutoScanning(false);
+      }
+    };
+    img.onerror = () => setAutoScanning(false);
+    img.src = nextUrl;
   };
 
   const handleImageRemove = () => {
@@ -73,6 +118,8 @@ export function ReportPotholePage() {
     setImageFile(null);
     setPreviewUrl('');
     setDetectionStatus('Manual');
+    setDetectionMetadata(null);
+    setAutoFillBanner('');
   };
 
   const applyCoordinates = async (lat, lng) => {
@@ -171,10 +218,23 @@ export function ReportPotholePage() {
           </p>
         </div>
         <Link to="/ai-detection" className="btn-secondary text-xs">
-          <ScanSearch className="h-4 w-4 text-electric-600" />
-          Run AI Check First
+          Detailed Photo Tool
         </Link>
       </div>
+
+      {autoScanning && (
+        <div className="flex items-center gap-2.5 rounded-lg border border-[#D7EBE2] bg-[#EFF6F3] p-3.5 text-xs font-medium text-[#154B3B] dark:border-[#2F8568]/40 dark:bg-[#1B5E4A]/20 dark:text-[#A7D4C0]">
+          <Loader2 className="h-4 w-4 animate-spin shrink-0" />
+          <span>Analyzing road photograph to detect potholes and auto-fill report details...</span>
+        </div>
+      )}
+
+      {autoFillBanner && !autoScanning && (
+        <div className="flex items-start gap-2.5 rounded-lg border border-[#D7EBE2] bg-[#EFF6F3] p-3.5 text-xs text-[#154B3B] dark:border-[#2F8568]/40 dark:bg-[#1B5E4A]/20 dark:text-[#C5E4D6]">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+          <p>{autoFillBanner}</p>
+        </div>
+      )}
 
       {detectionMetadata && (
         <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">

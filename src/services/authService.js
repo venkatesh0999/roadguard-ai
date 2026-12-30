@@ -54,12 +54,20 @@ export async function fetchProfile(userId) {
   return safeProfile;
 }
 
+function getRedirectOrigin() {
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    return window.location.origin;
+  }
+  return ENV.appUrl || '';
+}
+
 export async function registerUser({ fullName, email, password, phone = '' }) {
   const cleanName = sanitizeText(fullName, 120);
   const cleanEmail = sanitizeText(email, 180).toLowerCase();
   const cleanPhone = sanitizeText(phone, 24);
 
   if (isSupabaseConfigured) {
+    const origin = getRedirectOrigin();
     const { data, error } = await supabase.auth.signUp({
       email: cleanEmail,
       password,
@@ -68,7 +76,7 @@ export async function registerUser({ fullName, email, password, phone = '' }) {
           full_name: cleanName,
           phone: cleanPhone,
         },
-        emailRedirectTo: `${ENV.appUrl}/dashboard`,
+        emailRedirectTo: origin ? `${origin}/dashboard` : undefined,
       },
     });
     if (error) throw new Error(mapAuthError(error));
@@ -157,8 +165,9 @@ export async function logoutUser() {
 export async function sendPasswordReset(email) {
   const cleanEmail = sanitizeText(email, 180).toLowerCase();
   if (isSupabaseConfigured) {
+    const origin = getRedirectOrigin();
     const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
-      redirectTo: `${ENV.appUrl}/reset-password`,
+      redirectTo: origin ? `${origin}/reset-password` : undefined,
     });
     if (error) throw new Error(mapAuthError(error));
     return { sent: true };

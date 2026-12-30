@@ -7,12 +7,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
   body {
-    @apply bg-[#F8F9FA] text-zinc-900 dark:bg-[#0B0D11] dark:text-zinc-100 transition-colors duration-150;
+    @apply bg-[#F6F5F1] text-[#1C1917] dark:bg-[#161412] dark:text-[#F5F3EF] transition-colors duration-150;
   }
 
   h1, h2, h3, h4 {
@@ -26,39 +25,38 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-electric-600 focus:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 dark:focus:ring-offset-navy-950 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#1B5E4A] px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#154B3B] focus:outline-none focus:ring-2 focus:ring-[#1B5E4A] focus:ring-offset-2 focus:ring-offset-[#F6F5F1] dark:bg-[#2F8568] dark:hover:bg-[#267058] dark:focus:ring-offset-[#161412] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-electric-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-electric-700 focus:outline-none focus:ring-2 focus:ring-electric-600 focus:ring-offset-2 dark:focus:ring-offset-navy-950 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#C2410C] px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#9A3412] focus:outline-none focus:ring-2 focus:ring-[#C2410C] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition-colors duration-150 hover:bg-zinc-50 hover:border-zinc-400 focus:outline-none focus:ring-2 focus:ring-electric-600 focus:ring-offset-2 dark:border-zinc-700 dark:bg-[#14171C] dark:text-zinc-100 dark:hover:bg-zinc-800 dark:focus:ring-offset-navy-950 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#D8D3C9] bg-white px-4 py-2.5 text-sm font-medium text-[#1C1917] transition-colors duration-150 hover:bg-[#F3F1EC] hover:border-[#C5BEB2] focus:outline-none focus:ring-2 focus:ring-[#1B5E4A] focus:ring-offset-2 focus:ring-offset-[#F6F5F1] dark:border-[#3A342E] dark:bg-[#1F1C19] dark:text-[#F5F3EF] dark:hover:bg-[#2B2722] dark:focus:ring-offset-[#161412] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#B91C1C] px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#B91C1C] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-success {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#1B5E4A] px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#154B3B] focus:outline-none focus:ring-2 focus:ring-[#1B5E4A] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .card {
-    @apply rounded-xl border border-zinc-200 bg-white shadow-soft dark:border-zinc-800 dark:bg-[#14171C];
+    @apply rounded-xl border border-[#E4E0D8] bg-white shadow-soft dark:border-[#2E2A25] dark:bg-[#1F1C19];
   }
 
   .input-field {
-    @apply w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-zinc-900 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:border-zinc-700 dark:bg-[#0B0D11] dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-300 dark:focus:ring-zinc-300;
+    @apply w-full rounded-lg border border-[#D8D3C9] bg-white px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#9C9486] transition-colors focus:border-[#1B5E4A] focus:outline-none focus:ring-2 focus:ring-[#1B5E4A]/15 dark:border-[#3A342E] dark:bg-[#161412] dark:text-[#F5F3EF] dark:placeholder:text-[#78716C] dark:focus:border-[#4A967A] dark:focus:ring-[#4A967A]/20;
   }
 
   .label-text {
-    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-400;
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#57524A] dark:text-[#C7C1B4];
   }
 }
 
-/* Restrained scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -67,25 +65,24 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  @apply rounded-full bg-zinc-300 dark:bg-zinc-700;
+  @apply rounded-full bg-[#D2CDC2] dark:bg-[#3A342E];
 }
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-zinc-400 dark:bg-zinc-600;
+  @apply bg-[#B8B1A3] dark:bg-[#4F4740];
 }
 
-/* Leaflet map hygiene */
 .leaflet-container {
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   z-index: 10;
 }
 
 .dark .leaflet-tile-pane {
-  filter: brightness(0.84) contrast(1.06) saturate(0.7);
+  filter: brightness(0.86) contrast(1.04) saturate(0.82);
 }
 
 .dark .leaflet-popup-content-wrapper,
 .dark .leaflet-popup-tip {
-  background-color: #14171c;
-  color: #f4f4f5;
-  border: 1px solid #27272a;
+  background-color: #1f1c19;
+  color: #f5f3ef;
+  border: 1px solid #3a342e;
 }

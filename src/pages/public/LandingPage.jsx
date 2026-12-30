@@ -25,7 +25,7 @@ function BeforeAfterComparison() {
 
   return (
     <div className="space-y-2.5">
-      <div className="relative h-72 w-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-900 select-none dark:border-zinc-800 sm:h-80">
+      <div className="relative h-72 w-full overflow-hidden rounded-lg border border-[#E4E0D8] bg-[#1C1917] select-none dark:border-[#2E2A25] sm:h-80">
         {/* AFTER */}
         <svg viewBox="0 0 800 400" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
           <rect width="800" height="400" fill="#18181b" />
@@ -55,10 +55,10 @@ function BeforeAfterComparison() {
           </svg>
         </div>
 
-        <span className="absolute left-3 top-3 rounded bg-zinc-950/90 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-400">
+        <span className="absolute left-3 top-3 rounded bg-[#1B5E4A]/90 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-400">
           Before
         </span>
-        <span className="absolute right-3 top-3 rounded bg-zinc-950/90 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+        <span className="absolute right-3 top-3 rounded bg-[#1B5E4A]/90 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
           After
         </span>
 
@@ -135,14 +135,14 @@ export function LandingPage() {
   return (
     <div>
       {/* 1. EDITORIAL HERO SECTION */}
-      <section className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#0B0D11]">
+      <section className="border-b border-[#E4E0D8] bg-white dark:border-[#2E2A25] dark:bg-[#161412]">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
           <div className="space-y-6 lg:col-span-6">
             <p className="font-mono text-xs font-medium uppercase tracking-widest text-amber-600 dark:text-amber-500">
               Municipal Road Surface Intelligence
             </p>
 
-            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-zinc-950 dark:text-white sm:text-5xl">
+            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-[#1C1917] dark:text-white sm:text-5xl">
               Identify potholes, dispatch repairs, verify every road.
             </h1>
 
@@ -161,37 +161,37 @@ export function LandingPage() {
               </Link>
               <Link
                 to="/map"
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-zinc-700 hover:text-[#1C1917] dark:text-zinc-300 dark:hover:text-white"
               >
                 <MapIcon className="h-4 w-4" />
                 View map
               </Link>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+            <div className="grid grid-cols-3 gap-4 border-t border-[#E4E0D8] pt-6 dark:border-[#2E2A25]">
               <div>
-                <p className="font-mono text-lg font-semibold text-zinc-950 dark:text-white">50 Hz</p>
+                <p className="font-mono text-lg font-semibold text-[#1C1917] dark:text-white">50 Hz</p>
                 <p className="text-xs text-zinc-500">Motion sampling</p>
               </div>
               <div>
-                <p className="font-mono text-lg font-semibold text-zinc-950 dark:text-white">4 Classes</p>
+                <p className="font-mono text-lg font-semibold text-[#1C1917] dark:text-white">4 Classes</p>
                 <p className="text-xs text-zinc-500">Surface detection</p>
               </div>
               <div>
-                <p className="font-mono text-lg font-semibold text-zinc-950 dark:text-white">100 m</p>
+                <p className="font-mono text-lg font-semibold text-[#1C1917] dark:text-white">100 m</p>
                 <p className="text-xs text-zinc-500">Duplicate check</p>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-lg border border-zinc-200 bg-zinc-950 dark:border-zinc-800">
+            <div className="overflow-hidden rounded-lg border border-[#E4E0D8] bg-[#1B5E4A] dark:border-[#2E2A25]">
               <img
                 src={heroImage}
                 alt="Road surface inspection monitoring frame"
                 className="aspect-[16/10] w-full object-cover"
               />
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 bg-zinc-950 px-4 py-2.5 font-mono text-[11px] text-zinc-400">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2E2A25] bg-[#1B5E4A] px-4 py-2.5 font-mono text-[11px] text-zinc-400">
                 <span>BIKE SENSOR: 4-CLASS MLP (50 Hz)</span>
                 <span className="text-emerald-400">STATUS: ACTIVE</span>
               </div>
@@ -201,7 +201,7 @@ export function LandingPage() {
       </section>
 
       {/* 2. METRICS STRIP */}
-      <section className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-[#101318]">
+      <section className="border-b border-[#E4E0D8] bg-zinc-50 dark:border-[#2E2A25] dark:bg-[#1B1815]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="mb-4 flex items-center justify-between">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
@@ -215,10 +215,10 @@ export function LandingPage() {
                 : 'Platform Baseline'}
             </span>
           </div>
-          <div className="grid grid-cols-2 divide-x divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#14171C] lg:grid-cols-4 lg:divide-y-0">
+          <div className="grid grid-cols-2 divide-x divide-y divide-zinc-200 overflow-hidden rounded-lg border border-[#E4E0D8] bg-white dark:divide-zinc-800 dark:border-[#2E2A25] dark:bg-[#1F1C19] lg:grid-cols-4 lg:divide-y-0">
             {stats.map((s) => (
               <div key={s.label} className="p-5">
-                <p className="font-mono text-2xl font-semibold text-zinc-950 tabular-nums dark:text-white">
+                <p className="font-mono text-2xl font-semibold text-[#1C1917] tabular-nums dark:text-white">
                   {s.value}
                   <span className="text-sm font-normal text-zinc-500">{s.suffix}</span>
                 </p>
@@ -236,12 +236,12 @@ export function LandingPage() {
           <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
             Workflow
           </p>
-          <h2 className="mt-1.5 text-2xl font-bold text-zinc-950 dark:text-white sm:text-3xl">
+          <h2 className="mt-1.5 text-2xl font-bold text-[#1C1917] dark:text-white sm:text-3xl">
             How defects move from street to repair
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[#E4E0D8] bg-zinc-200 dark:border-[#2E2A25] dark:bg-zinc-800 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
               step: '01',
@@ -264,11 +264,11 @@ export function LandingPage() {
               desc: 'Assign field crews, upload before/after repair photographs, notify the reporting citizen, and export CSV analytics.',
             },
           ].map(({ step, title, desc }) => (
-            <div key={step} className="bg-white p-6 dark:bg-[#14171C]">
+            <div key={step} className="bg-white p-6 dark:bg-[#1F1C19]">
               <span className="font-mono text-xs font-semibold text-amber-600 dark:text-amber-500">
                 {step}
               </span>
-              <h3 className="mt-3 text-base font-semibold text-zinc-950 dark:text-white">{title}</h3>
+              <h3 className="mt-3 text-base font-semibold text-[#1C1917] dark:text-white">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{desc}</p>
             </div>
           ))}
@@ -276,13 +276,13 @@ export function LandingPage() {
       </section>
 
       {/* 4. BIKE RIDE DETECTOR CALLOUT */}
-      <section className="border-y border-zinc-200 bg-white py-16 dark:border-zinc-800 dark:bg-[#101318]">
+      <section className="border-y border-[#E4E0D8] bg-white py-16 dark:border-[#2E2A25] dark:bg-[#1B1815]">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-4 lg:col-span-6">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-500">
               On-Device Sensor Model • v1.0
             </p>
-            <h2 className="text-2xl font-bold text-zinc-950 dark:text-white sm:text-3xl">
+            <h2 className="text-2xl font-bold text-[#1C1917] dark:text-white sm:text-3xl">
               Automatic pothole detection when riding over road damage
             </h2>
             <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -303,12 +303,12 @@ export function LandingPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-[#14171C]">
-              <div className="border-b border-zinc-200 px-4 py-2.5 font-mono text-[11px] font-semibold uppercase text-zinc-500 dark:border-zinc-800">
+            <div className="overflow-hidden rounded-lg border border-[#E4E0D8] bg-zinc-50 dark:border-[#2E2A25] dark:bg-[#1F1C19]">
+              <div className="border-b border-[#E4E0D8] px-4 py-2.5 font-mono text-[11px] font-semibold uppercase text-zinc-500 dark:border-[#2E2A25]">
                 Trained Classes & Confusion Matrix (n = 720 val)
               </div>
               <table className="w-full text-left font-mono text-xs">
-                <thead className="border-b border-zinc-200 text-zinc-500 dark:border-zinc-800">
+                <thead className="border-b border-[#E4E0D8] text-zinc-500 dark:border-[#2E2A25]">
                   <tr>
                     <th className="px-4 py-2.5">Surface Class</th>
                     <th className="px-4 py-2.5 text-right">Correct</th>
@@ -322,7 +322,7 @@ export function LandingPage() {
                     { name: 'speed_breaker', ok: '173 / 173', pct: '100.0%' },
                     { name: 'pothole', ok: '182 / 184', pct: '98.9%' },
                   ].map((r) => (
-                    <tr key={r.name} className="bg-white dark:bg-[#0B0D11]">
+                    <tr key={r.name} className="bg-white dark:bg-[#161412]">
                       <td className="px-4 py-2.5 font-medium text-zinc-900 dark:text-zinc-100">{r.name}</td>
                       <td className="px-4 py-2.5 text-right text-zinc-600 dark:text-zinc-400">{r.ok}</td>
                       <td className="px-4 py-2.5 text-right font-semibold text-emerald-700 dark:text-emerald-400">{r.pct}</td>
@@ -342,7 +342,7 @@ export function LandingPage() {
             <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
               Geospatial View
             </p>
-            <h2 className="mt-1 text-2xl font-bold text-zinc-950 dark:text-white">
+            <h2 className="mt-1 text-2xl font-bold text-[#1C1917] dark:text-white">
               Community damage map
             </h2>
           </div>
@@ -364,13 +364,13 @@ export function LandingPage() {
       </section>
 
       {/* 6. BEFORE & AFTER */}
-      <section className="border-t border-zinc-200 bg-white py-16 dark:border-zinc-800 dark:bg-[#101318]">
+      <section className="border-t border-[#E4E0D8] bg-white py-16 dark:border-[#2E2A25] dark:bg-[#1B1815]">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
               Verification
             </p>
-            <h2 className="mt-1 text-2xl font-bold text-zinc-950 dark:text-white">
+            <h2 className="mt-1 text-2xl font-bold text-[#1C1917] dark:text-white">
               Before and after repair comparison
             </h2>
           </div>
@@ -384,7 +384,7 @@ export function LandingPage() {
                   </div>
                   <div className="p-4">
                     <p className="font-mono text-[11px] text-zinc-500">{item.report_code}</p>
-                    <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">{item.title}</h3>
+                    <h3 className="text-sm font-semibold text-[#1C1917] dark:text-white">{item.title}</h3>
                   </div>
                 </div>
               ))}
@@ -396,10 +396,10 @@ export function LandingPage() {
       </section>
 
       {/* 7. DEMO TESTIMONIALS */}
-      <section className="border-t border-zinc-200 py-16 dark:border-zinc-800">
+      <section className="border-t border-[#E4E0D8] py-16 dark:border-[#2E2A25]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-2xl font-bold text-zinc-950 dark:text-white">Example use cases</h2>
+            <h2 className="text-2xl font-bold text-[#1C1917] dark:text-white">Example use cases</h2>
             <span className="rounded border border-amber-300 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
               Demo content
             </span>
@@ -410,7 +410,7 @@ export function LandingPage() {
                 <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
                   &ldquo;{t.quote}&rdquo;
                 </p>
-                <footer className="mt-4 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+                <footer className="mt-4 border-t border-zinc-100 pt-3 dark:border-[#2E2A25]">
                   <p className="text-xs font-semibold text-zinc-900 dark:text-white">{t.name}</p>
                   <p className="text-[11px] text-zinc-500">{t.role}</p>
                 </footer>
@@ -422,8 +422,8 @@ export function LandingPage() {
 
       {/* 8. FAQ */}
       <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-bold text-zinc-950 dark:text-white">FAQ</h2>
-        <div className="mt-6 divide-y divide-zinc-200 rounded-lg border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#14171C]">
+        <h2 className="text-2xl font-bold text-[#1C1917] dark:text-white">FAQ</h2>
+        <div className="mt-6 divide-y divide-zinc-200 rounded-lg border border-[#E4E0D8] bg-white dark:divide-zinc-800 dark:border-[#2E2A25] dark:bg-[#1F1C19]">
           {LANDING_FAQS.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
@@ -453,7 +453,7 @@ export function LandingPage() {
       </section>
 
       {/* 10. FINAL CTA */}
-      <section className="border-t border-zinc-200 bg-zinc-950 py-14 text-white dark:border-zinc-800">
+      <section className="border-t border-[#E4E0D8] bg-[#1B5E4A] py-14 text-white dark:border-[#2E2A25]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
           <div>
             <h2 className="text-2xl font-bold">Start logging road hazards today</h2>
@@ -462,11 +462,11 @@ export function LandingPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            <Link to="/register" className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200">
+            <Link to="/register" className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#1C1917] hover:bg-zinc-200">
               Create account
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link to="/bike-mode" className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-5 py-2.5 text-sm font-medium text-zinc-100 hover:bg-zinc-900">
+            <Link to="/bike-mode" className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-5 py-2.5 text-sm font-medium text-zinc-100 hover:bg-[#1C1917]">
               Try Ride Monitor
             </Link>
           </div>
