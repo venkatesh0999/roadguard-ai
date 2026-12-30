@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  MessageSquarePlus,
+  BotMessageSquare,
   X,
   Send,
   Camera,
@@ -18,7 +18,11 @@ import { useNotifications } from '../../contexts/NotificationContext';
 import { useToast } from '../../contexts/ToastContext';
 import { DAMAGE_CATEGORIES, SEVERITY_LEVELS } from '../../config/constants';
 import { detectPotholes } from '../../services/potholeDetection';
-import { createReport, findNearbyDuplicateReports } from '../../services/reportService';
+import {
+  createReport,
+  findNearbyDuplicateReports,
+  getUserReports,
+} from '../../services/reportService';
 import { validateImageFile } from '../../utils/image';
 import {
   formatCoords,
@@ -29,6 +33,11 @@ import {
   reverseGeocode,
   searchLocation,
 } from '../../utils/geo';
+import {
+  answerGeneralQuery,
+  looksLikeQuestionOrCancel,
+  looksLikeReportIntent,
+} from '../../utils/chatbotAssistant';
 
 function parseCategory(text) {
   const t = text.toLowerCase();
@@ -84,17 +93,17 @@ function makeMsg(role, text, extra = {}) {
 }
 
 export function ReportChatbot() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, isAdmin } = useAuth();
   const { refresh: refreshNotifications } = useNotifications();
   const { toast } = useToast();
 
   const [open, setOpen] = useState(false);
-  const [step, setStep] = useState('photo'); // photo | category | severity | description | location | confirm | submitted
+  // Default mode is 'chat' (answers any question naturally!) — report flow starts only on opt-in
+  const [step, setStep] = useState('chat'); // chat | photo | category | severity | description | location | confirm | submitted
   const [draft, setDraft] = useState(INITIAL_DRAFT);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
-  const [submittedReport, setSubmittedReport] = useState(null);
 
   const fileInputRef = useRef(null);
   const endRef = useRef(null);
@@ -105,25 +114,26 @@ export function ReportChatbot() {
   const pushUser = (text, extra = {}) =>
     setMessages((prev) => [...prev, makeMsg('user', text, extra)]);
 
-  const startConversation = (preserveOpen = true) => {
+  const resetToWelcome = () => {
     if (draft.previewUrl?.startsWith('blob:')) URL.revokeObjectURL(draft.previewUrl);
     setDraft(INITIAL_DRAFT);
-    setSubmittedReport(null);
-    setStep('photo');
+    setStep('chat');
     setInput('');
     setMessages([
       makeMsg(
         'bot',
-        'Hi! I can help you submit a road damage report in seconds. Start by uploading a road photo (I will scan it automatically) — or tap Skip photo to describe it.'
+        'Hi! Ask me anything about RoadGuard, check your report status, or tap "Report a Pothole" to submit one right here with auto-GPS.',
+        {
+          chips: ['Report a Pothole', 'My Reports', 'How Ride Monitor works', 'Open Map'],
+        }
       ),
     ]);
-    if (preserveOpen) setOpen(true);
   };
 
   useEffect(() => {
     if (open && !initializedRef.current) {
       initializedRef.current = true;
-      startConversation(true);
+      resetToWelcome();
     }
   }, [open]);
 
@@ -131,10 +141,53 @@ export function ReportChatbot() {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, busy]);
 
+  const startReportFlow = () => {
+    if (draft.previewUrl?.startsWith('blob:')) URL.revokeObjectURL(draft.previewUrl);
+    setDraft(INITIAL_DRAFT);
+    setStep('photo');
+    pushBot(
+      'Sure! Upload a road photo (I will scan it automatically) or tap "Skip photo". You can type "cancel" anytime to go back to normal chat.'
+    );
+  };
+
+  const respondAsAssistant = async (text) => {
+    let userReports = [];
+    if (
+      isAuthenticated &&
+      user?.id &&
+      /\b(my report|my complaint|status|how many|check|track|RG-\d{4}-)/i.test(text)
+    ) {
+      setBusy(true);
+      try {
+        userReports = await getUserReports(user.id);
+      } catch {
+        userReports = [];
+      } finally {
+        setBusy(false);
+      }
+    }
+    const reply = answerGeneralQuery(text, { isAuthenticated, isAdmin, userReports });
+    pushBot(reply.text, {
+      link: reply.link,
+      chips: reply.chips,
+    });
+  };
+
+  const handleChipClick = async (chip) => {
+    if (busy) return;
+    if (chip === 'Report a Pothole') {
+      pushUser(chip);
+      startReportFlow();
+      return;
+    }
+    pushUser(chip);
+    await respondAsAssistant(chip);
+  };
+
   const captureGps = async (currentDraft = draft) => {
     if (!navigator.geolocation) {
       pushBot(
-        'Your browser does not support automatic GPS. Type a street/area name (e.g., "MG Road, Bengaluru") or coordinates like "12.9716, 77.5946".'
+        'Automatic GPS is unavailable in this browser. Type a street/area name (e.g., "MG Road, Bengaluru") or coordinates like "12.9716, 77.5946".'
       );
       return;
     }
@@ -174,8 +227,8 @@ export function ReportChatbot() {
         setBusy(false);
         pushBot(
           err.code === 1
-            ? 'Location permission was denied. No problem — just type a street/place name (e.g., "Indiranagar 100ft Road, Bengaluru") or exact coordinates ("12.9716, 77.5946").'
-            : 'Could not lock GPS automatically. Type the place name or coordinates ("lat, lng"), or tap Share GPS to retry.'
+            ? 'Location permission was denied. Type a street/place name (e.g., "Indiranagar, Bengaluru") or exact coordinates ("12.9716, 77.5946").'
+            : 'Could not lock GPS automatically. Type the place name or coordinates ("lat, lng"), or tap Share My GPS to retry.'
         );
       },
       { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
@@ -227,7 +280,7 @@ export function ReportChatbot() {
           pushBot(
             `Scanned photo: found ${res.detections.length} pothole${
               res.detections.length > 1 ? 's' : ''
-            } (${Math.round(res.autoFill.maxConfidence * 100)}% max confidence). I pre-filled **Pothole** (${res.autoFill.suggestedSeverity} severity). Now let me grab your GPS location to submit automatically!`
+            } (${Math.round(res.autoFill.maxConfidence * 100)}% max confidence). Pre-filled Pothole (${res.autoFill.suggestedSeverity} severity). Let me capture your GPS location next!`
           );
           setBusy(false);
           moveToLocationStep(nextDraft);
@@ -244,7 +297,7 @@ export function ReportChatbot() {
         setDraft(nextDraft);
         setStep('category');
         pushBot(
-          'Photo attached! I could not confirm a pothole with high confidence automatically. What type of road damage is it?'
+          'Photo attached! I could not confirm a pothole with high confidence automatically. Which type of road damage is it?'
         );
       } catch {
         const nextDraft = { ...draft, imageFile: file, previewUrl };
@@ -270,28 +323,26 @@ export function ReportChatbot() {
 
   const handleCategoryPick = (cat) => {
     pushUser(cat);
-    const next = { ...draft, category: cat };
-    setDraft(next);
+    setDraft((prev) => ({ ...prev, category: cat }));
     setStep('severity');
     pushBot(`Got it — ${cat}. How severe is the damage?`);
   };
 
   const handleSeverityPick = (sev) => {
     pushUser(sev);
-    const next = { ...draft, severity: sev };
-    setDraft(next);
+    setDraft((prev) => ({ ...prev, severity: sev }));
     setStep('description');
     pushBot('Briefly describe the hazard (e.g., "Deep hole near bus stop, dangerous at night").');
   };
 
   const handleSubmitReport = async (finalDraft = draft) => {
     if (!isAuthenticated || !user?.id) {
-      pushBot('Please sign in first so I can save this report to your account. Your draft stays ready right here!');
+      pushBot('Please sign in first so I can save this report to your account.');
       return;
     }
     if (!isValidLatitude(finalDraft.latitude) || !isValidLongitude(finalDraft.longitude)) {
       setStep('location');
-      pushBot('I still need valid GPS coordinates before submitting. Tap Share GPS or type a location name.');
+      pushBot('I still need valid GPS coordinates before submitting. Tap Share My GPS or type a location name.');
       return;
     }
 
@@ -316,8 +367,8 @@ export function ReportChatbot() {
         imageFile: finalDraft.imageFile,
       });
       await refreshNotifications();
-      setSubmittedReport(saved);
-      setStep('submitted');
+      setStep('chat');
+      setDraft(INITIAL_DRAFT);
       pushBot(`Report submitted successfully! Your tracking ID is ${saved.report_code}.`, {
         submitted: saved,
       });
@@ -396,17 +447,42 @@ export function ReportChatbot() {
 
     const lower = text.toLowerCase();
     if (lower === 'restart' || lower === 'reset') {
-      startConversation(true);
+      resetToWelcome();
+      return;
+    }
+
+    // In general chat mode: answer ANY query naturally, and only start report flow if asked
+    if (step === 'chat') {
+      if (looksLikeReportIntent(text)) {
+        startReportFlow();
+        return;
+      }
+      await respondAsAssistant(text);
+      return;
+    }
+
+    // Allow users to cancel or ask a side question mid-report without getting trapped!
+    const interrupt = looksLikeQuestionOrCancel(text);
+    if (interrupt === 'cancel') {
+      setStep('chat');
+      setDraft(INITIAL_DRAFT);
+      pushBot('Okay, cancelled that report draft. Ask me anything or tap "Report a Pothole" whenever you are ready.', {
+        chips: ['Report a Pothole', 'My Reports', 'Open Map'],
+      });
+      return;
+    }
+    if (interrupt === 'question' && step !== 'description' && step !== 'location') {
+      await respondAsAssistant(text);
+      pushBot('(Your report draft is still saved — continue above or type "cancel" to stop.)');
       return;
     }
 
     if (step === 'photo') {
       const cat = parseCategory(text);
       if (cat) {
-        const next = { ...draft, category: cat, description: text, title: text.slice(0, 90) };
-        setDraft(next);
+        setDraft((prev) => ({ ...prev, category: cat, description: text, title: text.slice(0, 90) }));
         setStep('severity');
-        pushBot(`Understood — **${cat}**. How severe is it?`);
+        pushBot(`Understood — ${cat}. How severe is it?`);
       } else {
         setStep('category');
         pushBot('Thanks! Which road damage category matches this best?');
@@ -416,19 +492,17 @@ export function ReportChatbot() {
 
     if (step === 'category') {
       const cat = parseCategory(text) || 'Other';
-      const next = { ...draft, category: cat };
-      setDraft(next);
+      setDraft((prev) => ({ ...prev, category: cat }));
       setStep('severity');
-      pushBot(`Category set to **${cat}**. How severe is the damage?`);
+      pushBot(`Category set to ${cat}. How severe is the damage?`);
       return;
     }
 
     if (step === 'severity') {
       const sev = parseSeverity(text) || 'Medium';
-      const next = { ...draft, severity: sev };
-      setDraft(next);
+      setDraft((prev) => ({ ...prev, severity: sev }));
       setStep('description');
-      pushBot(`Severity set to **${sev}**. Please add a short description of the road hazard.`);
+      pushBot(`Severity set to ${sev}. Please add a short description of the road hazard.`);
       return;
     }
 
@@ -452,30 +526,27 @@ export function ReportChatbot() {
         await handleSubmitReport(draft);
       } else if (/change|location|gps|wrong/.test(lower)) {
         setStep('location');
-        pushBot('Type a new place name or coordinates ("lat, lng"), or tap Share GPS.');
+        pushBot('Type a new place name or coordinates ("lat, lng"), or tap Share My GPS.');
       } else {
-        pushBot('Tap **Confirm & Submit** below, or type "yes" to submit now (or "restart" to start over).');
+        await respondAsAssistant(text);
+        pushBot('Tap Confirm & Submit Report above, type "yes" to submit, or "cancel" to stop.');
       }
-      return;
-    }
-
-    if (step === 'submitted') {
-      startConversation(true);
     }
   };
 
   return (
     <>
-      {/* Floating Launcher Button */}
+      {/* Sleek circular chatbot icon button */}
       {!open && (
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Open Report Assistant Chat"
-          className="fixed bottom-5 right-5 z-[9990] inline-flex items-center gap-2 rounded-full bg-[#1B5E4A] px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#154B3B] focus:outline-none focus:ring-2 focus:ring-[#1B5E4A] focus:ring-offset-2"
+          aria-label="Open RoadGuard Chatbot"
+          title="RoadGuard Assistant"
+          className="fixed bottom-5 right-5 z-[9990] flex items-center justify-center rounded-full bg-[#1B5E4A] text-white shadow-lg ring-2 ring-white/80 transition hover:scale-105 hover:bg-[#154B3B] focus:outline-none focus:ring-2 focus:ring-[#1B5E4A] focus:ring-offset-2 dark:ring-[#1F1C19]"
+          style={{ height: '52px', width: '52px' }}
         >
-          <MessageSquarePlus className="h-4 w-4" />
-          <span>Report via Chat</span>
+          <BotMessageSquare className="h-6 w-6" />
         </button>
       )}
 
@@ -484,19 +555,24 @@ export function ReportChatbot() {
         <div
           className="fixed bottom-4 right-4 z-[9995] flex h-[560px] max-h-[84vh] w-[380px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-[#E4E0D8] bg-white shadow-2xl dark:border-[#3A342E] dark:bg-[#1F1C19]"
           role="dialog"
-          aria-label="RoadGuard Report Assistant"
+          aria-label="RoadGuard Assistant"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-[#E4E0D8] bg-[#1B5E4A] px-4 py-3 text-white dark:border-[#2E2A25]">
-            <div>
-              <h2 className="text-sm font-bold leading-tight">Report Assistant</h2>
-              <p className="text-[11px] text-[#D7EBE2]">Auto-detects photos &amp; GPS coordinates</p>
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15">
+                <BotMessageSquare className="h-4 w-4" />
+              </div>
+              <div>
+                <h2 className="text-sm font-bold leading-tight">RoadGuard Assistant</h2>
+                <p className="text-[11px] text-[#D7EBE2]">Ask questions or submit a report</p>
+              </div>
             </div>
             <div className="flex items-center gap-1">
               <button
                 type="button"
-                onClick={() => startConversation(true)}
-                title="Restart conversation"
+                onClick={resetToWelcome}
+                title="Reset chat"
                 className="rounded-lg p-1.5 text-white/80 hover:bg-white/15 hover:text-white"
               >
                 <RotateCcw className="h-4 w-4" />
@@ -533,9 +609,18 @@ export function ReportChatbot() {
                       className="mb-2 max-h-36 w-full rounded-lg object-cover"
                     />
                   )}
-                  <p className="whitespace-pre-wrap">{m.text.replace(/\*\*/g, '')}</p>
+                  <p className="whitespace-pre-wrap">{m.text}</p>
 
-                  {/* Location search suggestions */}
+                  {m.link && (
+                    <Link
+                      to={m.link.to}
+                      onClick={() => setOpen(false)}
+                      className="mt-2 inline-flex items-center gap-1 font-semibold text-[#1B5E4A] hover:underline dark:text-[#7CB9A2]"
+                    >
+                      {m.link.label} <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  )}
+
                   {m.locationOptions && (
                     <div className="mt-2 space-y-1.5">
                       {m.locationOptions.map((opt, idx) => (
@@ -551,7 +636,6 @@ export function ReportChatbot() {
                     </div>
                   )}
 
-                  {/* Summary card before auto-submit */}
                   {m.isSummary && m.summary && (
                     <div className="mt-2.5 space-y-2 rounded-xl border border-[#E4E0D8] bg-[#F6F5F1] p-2.5 text-[11px] dark:border-[#3A342E] dark:bg-[#161412]">
                       {m.hasDuplicates && (
@@ -597,7 +681,6 @@ export function ReportChatbot() {
                     </div>
                   )}
 
-                  {/* Success actions */}
                   {m.submitted && (
                     <div className="mt-2.5 flex flex-wrap gap-2">
                       <Link
@@ -621,17 +704,37 @@ export function ReportChatbot() {
                     </div>
                   )}
                 </div>
+
+                {/* Contextual chips attached to assistant replies */}
+                {m.role === 'bot' && m.chips?.length > 0 && (
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {m.chips.map((chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        onClick={() => handleChipClick(chip)}
+                        className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                          chip === 'Report a Pothole'
+                            ? 'border-[#1B5E4A] bg-[#EFF6F3] text-[#1B5E4A] hover:bg-[#D7EBE2]'
+                            : 'border-[#D8D3C9] bg-white text-stone-700 hover:border-[#1B5E4A] dark:border-[#3A342E] dark:bg-[#1F1C19] dark:text-stone-300'
+                        }`}
+                      >
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
 
             {busy && (
               <div className="flex items-center gap-2 text-xs text-stone-500">
                 <Loader2 className="h-3.5 w-3.5 animate-spin text-[#1B5E4A]" />
-                <span>Working...</span>
+                <span>Thinking...</span>
               </div>
             )}
 
-            {/* Quick Reply Chips per Step */}
+            {/* Step-specific report chips */}
             {!busy && step === 'photo' && (
               <div className="flex flex-wrap gap-1.5 pt-1">
                 <button
@@ -695,18 +798,6 @@ export function ReportChatbot() {
               </div>
             )}
 
-            {!busy && step === 'submitted' && (
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={() => startConversation(true)}
-                  className="rounded-full border border-[#1B5E4A] bg-white px-3 py-1.5 text-xs font-semibold text-[#1B5E4A] hover:bg-[#EFF6F3]"
-                >
-                  + Start another report
-                </button>
-              </div>
-            )}
-
             <div ref={endRef} />
           </div>
 
@@ -728,7 +819,7 @@ export function ReportChatbot() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              title="Attach road photo"
+              title="Attach road photo to report"
               aria-label="Attach road photo"
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#D8D3C9] text-stone-600 hover:bg-stone-50 dark:border-[#3A342E] dark:text-stone-300"
             >
@@ -742,8 +833,8 @@ export function ReportChatbot() {
                 step === 'location'
                   ? 'Type area name or lat, lng...'
                   : step === 'confirm'
-                  ? 'Type "yes" to submit...'
-                  : 'Type your message...'
+                  ? 'Type "yes" to submit or "cancel"...'
+                  : 'Ask a question or type "report pothole"...'
               }
               className="flex-1 rounded-lg border border-[#D8D3C9] bg-[#F6F5F1] px-3 py-2 text-xs text-[#1C1917] placeholder:text-stone-400 focus:border-[#1B5E4A] focus:outline-none dark:border-[#3A342E] dark:bg-[#161412] dark:text-[#F5F3EF]"
             />
